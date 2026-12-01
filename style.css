@@ -111,7 +111,7 @@ img { max-width: 100%; display: block; }
 }
 
 .header-inner {
-  max-width: var(--max-width);
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0.9rem var(--gutter);
   display: flex;
@@ -149,7 +149,9 @@ img { max-width: 100%; display: block; }
   gap: clamp(0.6rem, 1.4vw, 1.4rem);
 }
 
+.brand-name { white-space: nowrap; }
 .site-nav a {
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 0.82rem;
   color: var(--color-muted);
@@ -183,7 +185,7 @@ img { max-width: 100%; display: block; }
   background: var(--color-text);
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1100px) {
   .nav-toggle { display: flex; }
   .site-nav ul {
     position: absolute;
@@ -1416,6 +1418,232 @@ img { max-width: 100%; display: block; }
   .sop-interactive-layout { grid-template-columns: 1fr; }
   .sop-stage-col { position: static; order: -1; margin-bottom: 1.5rem; }
   .stage-canvas-area { height: 260px; }
+}
+
+/* ===========================================================
+   IntelliMake S4 & S5 SOP + Checklists
+   =========================================================== */
+.s45-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.85rem;
+  margin: 0 0 1.5rem;
+}
+.s45-meta dd { margin: 0; }
+
+.s45-phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+.s45-phases a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 0.95rem;
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-amber);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.s45-phases a:hover { border-color: var(--color-amber); transform: translateY(-2px); }
+.s45-phase-num { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-amber); }
+.s45-phase-name { font-family: var(--font-display); font-weight: 600; font-size: 0.98rem; line-height: 1.25; }
+.s45-phase-count { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-muted); }
+
+.s45-phase { margin-bottom: 2rem; scroll-margin-top: 90px; }
+.s45-phase:last-of-type { margin-bottom: 0; }
+.s45-lead { color: var(--color-text); }
+
+.s45-models {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+.s45-models .spec-val { display: block; margin-bottom: 0.4rem; }
+.chapter-content .s45-models p { font-size: 0.86rem; margin: 0; }
+
+.s45-safety-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.85rem;
+}
+.s45-safety {
+  background: rgba(242, 169, 59, 0.06);
+  border: 1px solid rgba(242, 169, 59, 0.45);
+  border-left: 3px solid var(--color-amber);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+}
+.s45-safety h4 { color: var(--color-amber); font-size: 1rem; margin-bottom: 0.45rem; }
+.chapter-content .s45-safety p { color: var(--color-text); font-size: 0.9rem; margin: 0; }
+
+/* Progress */
+.s45-progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-bottom: 1.25rem;
+}
+.chapter-content .s45-progress p { margin: 0; }
+.s45-progress-ctrl { display: flex; align-items: center; gap: 0.75rem; }
+.s45-progress-text { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-text); white-space: nowrap; }
+.s45-reset {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.65rem;
+  background: transparent;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.s45-reset:hover { color: var(--color-text); border-color: var(--color-muted); }
+.s45-progress-bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  background: var(--color-bg);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.s45-progress-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--color-amber);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+.is-complete .s45-progress-bar span { background: #5FC98A; }
+.is-complete .s45-progress-text { color: #5FC98A; }
+
+/* Steps */
+.s45-steps { display: flex; flex-direction: column; gap: 0.75rem; }
+.s45-step {
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.s45-row, .s45-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.s45-check { cursor: pointer; }
+.s45-check input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--color-amber);
+  cursor: pointer;
+}
+.s45-num {
+  flex: none;
+  min-width: 1.9rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--color-blue);
+}
+.s45-text, .chapter-content p.s45-text {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+.s45-step.is-checked { border-color: rgba(95, 201, 138, 0.45); background: rgba(95, 201, 138, 0.05); }
+.s45-step.is-checked .s45-text { color: var(--color-muted); text-decoration: line-through; text-decoration-color: rgba(147, 164, 180, 0.6); }
+.s45-step.is-checked .s45-num { color: #5FC98A; }
+
+.s45-params {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.5rem;
+  margin: 0.85rem 0 0;
+}
+.s45-params div {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.65rem;
+}
+.s45-params dt { font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-muted); }
+.s45-params dd { margin: 0; font-family: var(--font-display); font-weight: 600; color: var(--color-amber); }
+
+/* Figures */
+.s45-figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  max-width: 760px;
+}
+.s45-figs--photo { grid-template-columns: repeat(auto-fill, minmax(170px, 220px)); max-width: none; }
+.s45-figs figure { margin: 0; }
+.s45-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.s45-zoom:hover, .s45-zoom:focus-visible {
+  border-color: var(--color-amber);
+  box-shadow: 0 0 12px rgba(242, 169, 59, 0.25);
+  outline: none;
+}
+.s45-zoom img { width: 100%; height: auto; }
+.s45-figs figcaption {
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+/* Lightbox */
+.s45-lightbox {
+  max-width: min(94vw, 1200px);
+  max-height: 94vh;
+  padding: 0.75rem;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+}
+.s45-lightbox::backdrop { background: rgba(5, 9, 14, 0.85); }
+.s45-lightbox img { max-width: 100%; max-height: calc(94vh - 5rem); width: auto; margin: 0 auto; }
+.s45-lightbox-cap { margin-top: 0.5rem; font-size: 0.85rem; color: var(--color-muted); }
+.s45-lightbox-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.5rem;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  background: rgba(15, 22, 31, 0.85);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .s45-phases { grid-template-columns: repeat(2, 1fr); }
+  .s45-progress { grid-template-columns: 1fr; }
+  .s45-figs { grid-template-columns: 1fr; }
+  .s45-figs--photo { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ===========================================================
