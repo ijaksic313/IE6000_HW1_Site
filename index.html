@@ -33,6 +33,7 @@
         <li><a href="#about">About Me</a></li>
         <li><a href="#xtool-f1-ultra">xTool F1 Ultra</a></li>
         <li><a href="#xtool-conveyor">xTool Conveyor</a></li>
+        <li><a href="#s4-s5-sop">S4 &amp; S5 SOP</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -1060,6 +1061,302 @@
           <button class="btn btn-ghost" id="resetConvQuizBtn" type="button" style="margin-top:1rem; cursor:pointer;">Retake Assessment</button>
         </div>
       </div>
+
+    </div>
+  </section>
+
+  <!-- Circuit Trace Divider -->
+  <div class="section-trace-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 24" preserveAspectRatio="none">
+      <path d="M 0 12 L 350 12 L 365 22 L 600 22 L 615 12 L 1200 12" />
+      <circle cx="350" cy="12" r="3" />
+      <circle cx="615" cy="12" r="3" />
+    </svg>
+  </div>
+
+  <!-- INTELLIMAKE S4 & S5 SOP + PRE/POST OPERATION CHECKLIST -->
+  <section id="s4-s5-sop" class="section">
+    <div class="grid-backdrop" aria-hidden="true"></div>
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="eyebrow-line">
+          <span class="eyebrow-tick" aria-hidden="true"></span>
+          <span>IntelliMake Cell &middot; Stations S4 &amp; S5</span>
+        </div>
+        <h2>IntelliMake S4 &amp; S5 Operating Procedure</h2>
+        <p class="section-sub">The lab's standard operating procedure for the laser engraver (S4) and conveyor (S5), with the hardware checks to run before and after each job. Work through the four phases in order. Click any photo to enlarge it.</p>
+      </div>
+
+      <dl class="s45-meta">
+        <div class="spec-block"><dt class="spec-label">Documents</dt><dd class="spec-val">SOP v1.2 &middot; Pre &amp; Post Operation Checklist v1.1</dd></div>
+        <div class="spec-block"><dt class="spec-label">Effective date</dt><dd class="spec-val">12/01/2026</dd></div>
+        <div class="spec-block"><dt class="spec-label">Author</dt><dd class="spec-val">Ilija Jaksic</dd></div>
+        <div class="spec-block"><dt class="spec-label">Approved by</dt><dd class="spec-val">Arun Thangapalam</dd></div>
+      </dl>
+
+      <nav class="s45-phases" aria-label="Procedure phases">
+        <a href="#s45-overview"><span class="s45-phase-num">01</span><span class="s45-phase-name">Overview &amp; Safety</span></a>
+        <a href="#s45-pre"><span class="s45-phase-num">02</span><span class="s45-phase-name">Pre-Operation Checklist</span><span class="s45-phase-count">9 checks</span></a>
+        <a href="#s45-procedure"><span class="s45-phase-num">03</span><span class="s45-phase-name">Operating Procedure</span><span class="s45-phase-count">16 steps</span></a>
+        <a href="#s45-post"><span class="s45-phase-num">04</span><span class="s45-phase-name">Post-Operation Checklist</span><span class="s45-phase-count">3 checks</span></a>
+      </nav>
+
+      <!-- PHASE 01: OVERVIEW & SAFETY -->
+      <article id="s45-overview" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Phase 01</span>
+          <h3>Overview &amp; Safety</h3>
+        </header>
+        <div class="chapter-content">
+          <p><strong class="s45-lead">Introduction:</strong> This Standard Operating Procedure will cover all elements of the safe use of the laser engraver and conveyor in the IntelliMake assembly line. They make up stations four and five out of the eleven in the IntelliMake cell. They are joined as one and share the same operating software, xTool Studio. This SOP will show how together the two stations will transport material and engrave an image selected or uploaded in xTool Studio.</p>
+
+          <div class="s45-models">
+            <div class="spec-block">
+              <span class="spec-label">Station S4 &middot; Laser Engraver</span>
+              <span class="spec-val">xTool F1 Ultra 20W Fiber &amp; Diode Dual Laser Engraver</span>
+              <p>This dual galvanometer fires two different kinds of lasers, which differ in which materials they can cut or engrave and what hazards are involved.</p>
+            </div>
+            <div class="spec-block">
+              <span class="spec-label">Station S5 &middot; Conveyor</span>
+              <span class="spec-val">Auto Streamline&trade; Conveyor for F2 Ultra UV/F2 Ultra/F1 Ultra</span>
+              <p>This is a flat belt micro conveyor with a digital pulse stepper motor.</p>
+            </div>
+          </div>
+
+          <p><strong class="s45-lead">Approved and Prohibited Materials:</strong> Currently the only approved materials for the laser engraver are aluminum business cards, but it has the capabilities for other materials as well.</p>
+          <p><strong class="s45-lead">Operation:</strong> The laser engraver and conveyor are only to be operated or maintained with Dr. Sohmshetty or other authorized lab personnel such as laser safety officer Arun Thangapalam present.</p>
+
+          <div class="s45-safety-grid">
+            <div class="s45-safety">
+              <h4>Laser Safety</h4>
+              <p>Ensure that the laser engraver protective enclosure is lowered to at least 5 mm above the material being engraved. When placing materials on the conveyor, load the parts onto the right-hand infeed section of the conveyor. Never reach into the central laser processing area to place or remove material. Always stay within reach of the emergency-stop while the laser engraver is operating.</p>
+            </div>
+            <div class="s45-safety">
+              <h4>Fire Safety</h4>
+              <p>The laser engraver must be under supervision while running and must not be left unattended while operating. The laser engraver exhaust pipe must be properly fitted and operational before operation. If smoke is coming out of the protective enclosure, the fan and smoke outlet may be blocked due to dust and other particulates. The exhaust outlets must be cleaned before next use. When cleaning exhaust fan components, slightly tilt the machine backward so the falling debris does not contaminate internal circuit boards. If a fire or flare up occurs, hit the emergency-stop immediately. Keep the protective shield enclosure closed and use the lab fire extinguisher if needed. The exhaust fan must be running before the laser engraver starts a job.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PHASE 02: PRE-OPERATION CHECKLIST -->
+      <article id="s45-pre" class="sop-chapter s45-phase" data-s45-checklist>
+        <header class="chapter-header">
+          <span class="chapter-badge">Phase 02</span>
+          <h3>Pre-Operation Checklist</h3>
+        </header>
+        <div class="chapter-content">
+          <div class="s45-progress">
+            <p>Tick each check as you complete it at the machine.</p>
+            <div class="s45-progress-ctrl">
+              <span class="s45-progress-text" aria-live="polite"><span data-s45-done>0</span> / <span data-s45-total>9</span> checked</span>
+              <button type="button" class="s45-reset" data-s45-reset>Reset</button>
+            </div>
+            <div class="s45-progress-bar" aria-hidden="true"><span data-s45-bar></span></div>
+          </div>
+
+          <ol class="s45-steps">
+            <li class="s45-step">
+              <label class="s45-check"><input type="checkbox"><span class="s45-num">1</span><span class="s45-text">Check to see if the field lens protector has been removed. Ensure that the protector is removed every time before you use the machine.</span></label>
+            </li>
+            <li class="s45-step">
+              <label class="s45-check"><input type="checkbox"><span class="s45-num">2</span><span class="s45-text">Check to see if the access control key has been inserted. Also check that the laser engraver power cable is inserted and plugged into an outlet.</span></label>
+              <div class="s45-figs s45-figs--photo">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/pre-02a.jpg" width="1024" height="1365" loading="lazy" alt="Rear of the laser engraver with the access control key and power cable ports highlighted in yellow"></button><figcaption>2a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <label class="s45-check"><input type="checkbox"><span class="s45-num">3</span><span class="s45-text">Ensure that the HMI controller cable is connected to its port. Do the same with the extension cable from laser engraver to conveyor.</span></label>
+              <div class="s45-figs s45-figs--photo">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/pre-03a.jpg" width="1050" height="1400" loading="lazy" alt="HMI controller cable port on the laser engraver highlighted in yellow"></button><figcaption>3a</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/pre-03b.jpg" width="1050" height="1400" loading="lazy" alt="Side of the laser engraver with the extension cable connections to the conveyor highlighted in yellow"></button><figcaption>3b</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <label class="s45-check"><input type="checkbox"><span class="s45-num">4</span><span class="s45-text">Ensure that the emergency stop button is released. If it is pressed, rotate to release it.</span></label>
+              <div class="s45-figs s45-figs--photo">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/pre-04a.jpg" width="1050" height="1400" loading="lazy" alt="Red emergency stop button on the laser engraver highlighted in yellow"></button><figcaption>4a</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/pre-04b.jpg" width="1050" height="1400" loading="lazy" alt="Close view of the red emergency stop button highlighted in yellow"></button><figcaption>4b</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <label class="s45-check"><input type="checkbox"><span class="s45-num">5</span><span class="s45-text">Ensure that the pipe for air exhaust is unobstructed.</span></label>
+            </li>
+            <li class="s45-step">
+              <label class="s45-check"><input type="checkbox"><span class="s45-num">6</span><span class="s45-text">The belt of the conveyor should be free of material.</span></label>
+            </li>
+            <li class="s45-step">
+              <label class="s45-check"><input type="checkbox"><span class="s45-num">7</span><span class="s45-text">The protective shield enclosure should be fully lowered to the conveyor belt.</span></label>
+              <div class="s45-figs s45-figs--photo">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/pre-07a.jpg" width="1050" height="1400" loading="lazy" alt="Green protective shield enclosure fully lowered onto the conveyor belt"></button><figcaption>7a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <label class="s45-check"><input type="checkbox"><span class="s45-num">8</span><span class="s45-text">Power on the laser engraver.</span></label>
+              <div class="s45-figs s45-figs--photo">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/pre-08a.jpg" width="1050" height="1400" loading="lazy" alt="Power switch on the side of the laser engraver highlighted in yellow"></button><figcaption>8a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <label class="s45-check"><input type="checkbox"><span class="s45-num">9</span><span class="s45-text">To connect to the laser engraver, use the USB-A cord.</span></label>
+              <div class="s45-figs s45-figs--photo">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/pre-09a.jpg" width="824" height="1098" loading="lazy" alt="USB-A port on the side of the laser engraver highlighted in yellow"></button><figcaption>9a</figcaption></figure>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- PHASE 03: OPERATING PROCEDURE (xTool Studio) -->
+      <article id="s45-procedure" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Phase 03</span>
+          <h3>Operating Procedure &middot; xTool Studio</h3>
+        </header>
+        <div class="chapter-content">
+          <ol class="s45-steps">
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">1</span><p class="s45-text">Open xTool Studio on your device.</p></div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">2</span><p class="s45-text">Open a new project in single-device mode.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-02a.jpg" width="1400" height="781" loading="lazy" alt="xTool Studio home screen with the New Project button highlighted"></button><figcaption>2a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">3</span><p class="s45-text">Press the &ldquo;Switch device / Connect device&rdquo; button and confirm the connection with the laser engraver. You must be connected either by USB-A cord, or by both devices being on the same Wi-Fi network. xTool Studio will show the camera view if it has successfully connected.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-03a.jpg" width="1400" height="782" loading="lazy" alt="Empty project canvas with the Switch device button highlighted in the device panel"></button><figcaption>3a</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-03b.jpg" width="1400" height="782" loading="lazy" alt="My devices dialog listing the xTool F1 Ultra with the Connect button highlighted"></button><figcaption>3b</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-03c.jpg" width="1400" height="782" loading="lazy" alt="Connected project showing the live camera view of the work area and the device status Ready"></button><figcaption>3c</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">4</span><p class="s45-text">Select the processing mode. For aluminum business cards this will be &ldquo;Process on flat surface&rdquo;.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-04a.jpg" width="1400" height="782" loading="lazy" alt="Device panel with the processing mode setting highlighted"></button><figcaption>4a</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-04b.jpg" width="1400" height="782" loading="lazy" alt="Select processing mode dialog with Process on flat surface highlighted"></button><figcaption>4b</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">5</span><p class="s45-text">Select the type of material to be engraved. Click on the desired material and click apply.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-05a.jpg" width="1400" height="782" loading="lazy" alt="Device panel with the material setting highlighted"></button><figcaption>5a</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-05b.jpg" width="1400" height="782" loading="lazy" alt="Material library with the aluminum business card material highlighted"></button><figcaption>5b</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-05c.jpg" width="1400" height="782" loading="lazy" alt="Selected business card material details with the Apply button highlighted"></button><figcaption>5c</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">6</span><p class="s45-text">Raise the protective shield enclosure and place the material in the laser engraving area. Lower the protective shield enclosure once complete with placing.</p></div>
+              <div class="s45-figs s45-figs--photo">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-06a.jpg" width="729" height="973" loading="lazy" alt="Protective shield raised with a red business card placed in the laser engraving area"></button><figcaption>6a</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-06b.jpg" width="767" height="1023" loading="lazy" alt="Protective shield lowered over the business card on the conveyor"></button><figcaption>6b</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">7</span><p class="s45-text">Click on the &ldquo;Refresh background&rdquo; button in xTool Studio to update the camera capture.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-07a.jpg" width="1400" height="782" loading="lazy" alt="Camera view with the Refresh background button highlighted"></button><figcaption>7a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">8</span><p class="s45-text">Import, create, or select an image file using the left toolbar.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-08a.jpg" width="1400" height="782" loading="lazy" alt="Camera view showing the business card with the left toolbar highlighted"></button><figcaption>8a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">9</span><p class="s45-text">Resize and align the image onto the business card as you want it to be printed.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-09a.jpg" width="1400" height="782" loading="lazy" alt="Bat logo image being resized over the business card on the camera view"></button><figcaption>9a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">10</span><p class="s45-text">Adjust the laser type to match the material being engraved. The laser type should be Fiber IR.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-10a.jpg" width="1400" height="782" loading="lazy" alt="Image settings panel with the laser type set to Fiber IR highlighted"></button><figcaption>10a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">11</span><p class="s45-text">Adjust the laser parameters for best engraving results. For aluminum business cards, set &ldquo;Dot Duration (micro seconds)&rdquo; to 150. Set &ldquo;Power (%)&rdquo; to 80. Set &ldquo;DPI&rdquo; to 400. Set &ldquo;Pass&rdquo; to 1. Set &ldquo;Bitmap Mode&rdquo; to Jarvis. Set &ldquo;Engraving Mode&rdquo; to Bi-directional. Set &ldquo;Frequency (kHz)&rdquo; to 30.</p></div>
+              <dl class="s45-params" aria-label="Laser parameters for aluminum business cards">
+                <div><dt>Dot Duration (&micro;s)</dt><dd>150</dd></div>
+                <div><dt>Power (%)</dt><dd>80</dd></div>
+                <div><dt>DPI</dt><dd>400</dd></div>
+                <div><dt>Pass</dt><dd>1</dd></div>
+                <div><dt>Bitmap Mode</dt><dd>Jarvis</dd></div>
+                <div><dt>Engraving Mode</dt><dd>Bi-directional</dd></div>
+                <div><dt>Frequency (kHz)</dt><dd>30</dd></div>
+              </dl>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-11a.jpg" width="1400" height="782" loading="lazy" alt="Laser parameter settings panel highlighted"></button><figcaption>11a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">12</span><p class="s45-text">After completing image resizing and laser parameters, click process.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-12a.jpg" width="1400" height="782" loading="lazy" alt="Project view with the Process button highlighted"></button><figcaption>12a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">13</span><p class="s45-text">Check to make sure the image is as you want it. Click start. The laser engraver is now ready to engrave and needs confirmation from the HMI.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-13a.jpg" width="1400" height="782" loading="lazy" alt="Check before processing screen with the Start button highlighted"></button><figcaption>13a</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-13b.jpg" width="1400" height="782" loading="lazy" alt="Processing screen telling the operator to press the xTool button on the touchscreen controller"></button><figcaption>13b</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">14</span><p class="s45-text">The HMI screen will show your selected image, and the processing mode and material selected for the engraving. Once confirming the details are correct, press the green xTool button on the HMI. The laser engraving process will commence immediately.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-14a.jpg" width="1400" height="765" loading="lazy" alt="HMI touchscreen controller showing the job, with the green xTool button highlighted"></button><figcaption>14a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">15</span><p class="s45-text">While the laser engraving is ongoing, both xTool Studio and the HMI will show a similar screen that shows estimated time required for engraving and the remaining time left until completion.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-15a.jpg" width="1400" height="782" loading="lazy" alt="xTool Studio processing screen with estimated and remaining time"></button><figcaption>15a</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-15b.jpg" width="1400" height="853" loading="lazy" alt="HMI touchscreen showing engraving progress"></button><figcaption>15b</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">16</span><p class="s45-text">After the engraving is done, click &ldquo;Finished&rdquo; button in xTool Studio.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/sop-16a.jpg" width="1400" height="782" loading="lazy" alt="Processing complete screen with the Finished button highlighted"></button><figcaption>16a</figcaption></figure>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- PHASE 04: POST-OPERATION CHECKLIST -->
+      <article id="s45-post" class="sop-chapter s45-phase" data-s45-checklist>
+        <header class="chapter-header">
+          <span class="chapter-badge">Phase 04</span>
+          <h3>Post-Operation Checklist</h3>
+        </header>
+        <div class="chapter-content">
+          <div class="s45-progress">
+            <p>Complete these before leaving the station.</p>
+            <div class="s45-progress-ctrl">
+              <span class="s45-progress-text" aria-live="polite"><span data-s45-done>0</span> / <span data-s45-total>3</span> checked</span>
+              <button type="button" class="s45-reset" data-s45-reset>Reset</button>
+            </div>
+            <div class="s45-progress-bar" aria-hidden="true"><span data-s45-bar></span></div>
+          </div>
+          <ol class="s45-steps">
+            <li class="s45-step"><label class="s45-check"><input type="checkbox"><span class="s45-num">1</span><span class="s45-text">Clear the conveyor of material.</span></label></li>
+            <li class="s45-step"><label class="s45-check"><input type="checkbox"><span class="s45-num">2</span><span class="s45-text">Disconnect from the conveyor, either physically or through internet.</span></label></li>
+            <li class="s45-step"><label class="s45-check"><input type="checkbox"><span class="s45-num">3</span><span class="s45-text">Power down the laser engraver.</span></label></li>
+          </ol>
+        </div>
+      </article>
+
+      <dialog class="s45-lightbox" id="s45Lightbox" aria-label="Enlarged photo">
+        <button type="button" class="s45-lightbox-close" aria-label="Close">&times;</button>
+        <img src="" alt="">
+        <p class="s45-lightbox-cap"></p>
+      </dialog>
 
     </div>
   </section>
@@ -2861,6 +3158,50 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Enter') runCalc();
       });
     });
+  }
+});
+</script>
+
+<script>
+// IntelliMake S4 & S5: checklist progress + photo lightbox
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-s45-checklist]').forEach(list => {
+    const boxes = list.querySelectorAll('.s45-check input[type="checkbox"]');
+    const done = list.querySelector('[data-s45-done]');
+    const total = list.querySelector('[data-s45-total]');
+    const bar = list.querySelector('[data-s45-bar]');
+    const update = () => {
+      const n = [...boxes].filter(b => b.checked).length;
+      done.textContent = n;
+      total.textContent = boxes.length;
+      bar.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + '%';
+      list.classList.toggle('is-complete', n === boxes.length);
+      boxes.forEach(b => b.closest('.s45-step').classList.toggle('is-checked', b.checked));
+    };
+    boxes.forEach(b => b.addEventListener('change', update));
+    list.querySelector('[data-s45-reset]').addEventListener('click', () => {
+      boxes.forEach(b => { b.checked = false; });
+      update();
+    });
+    update();
+  });
+
+  const box = document.getElementById('s45Lightbox');
+  if (box && typeof box.showModal === 'function') {
+    const img = box.querySelector('img');
+    const cap = box.querySelector('.s45-lightbox-cap');
+    document.querySelectorAll('#s4-s5-sop .s45-zoom').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const src = btn.querySelector('img');
+        img.src = src.currentSrc || src.src;
+        img.alt = src.alt;
+        const label = btn.closest('figure').querySelector('figcaption');
+        cap.textContent = (label ? label.textContent + ' — ' : '') + src.alt;
+        box.showModal();
+      });
+    });
+    box.querySelector('.s45-lightbox-close').addEventListener('click', () => box.close());
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });
   }
 });
 </script>
