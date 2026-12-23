@@ -33,7 +33,7 @@
         <li><a href="#about">About Me</a></li>
         <li><a href="#xtool-f1-ultra">xTool F1 Ultra</a></li>
         <li><a href="#xtool-conveyor">xTool Conveyor</a></li>
-        <li><a href="#s4-s5-sop">S4 &amp; S5 SOP</a></li>
+        <li><a href="#s4-s5-sop">Operate</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -1074,7 +1074,7 @@
     </svg>
   </div>
 
-  <!-- INTELLIMAKE S4 & S5 SOP + PRE/POST OPERATION CHECKLIST -->
+  <!-- OPERATE: S4 & S5 SOP, CHECKLISTS, ABNORMAL CONDITIONS, OPERATING REPORT -->
   <section id="s4-s5-sop" class="section">
     <div class="grid-backdrop" aria-hidden="true"></div>
     <div class="section-inner">
@@ -1083,8 +1083,8 @@
           <span class="eyebrow-tick" aria-hidden="true"></span>
           <span>IntelliMake Cell &middot; Stations S4 &amp; S5</span>
         </div>
-        <h2>IntelliMake S4 &amp; S5 Operating Procedure</h2>
-        <p class="section-sub">The lab's standard operating procedure for the laser engraver (S4) and conveyor (S5), with the hardware checks to run before and after each job. Work through the four phases in order. Click any photo to enlarge it.</p>
+        <h2>Operate</h2>
+        <p class="section-sub">The lab's standard operating procedure for the laser engraver (S4) and conveyor (S5), with the hardware checks to run before and after each job, how to respond when something goes wrong, and a report from an actual run. Work through phases 01 to 04 in order. Click any photo to enlarge it.</p>
       </div>
 
       <dl class="s45-meta">
@@ -1099,6 +1099,8 @@
         <a href="#s45-pre"><span class="s45-phase-num">02</span><span class="s45-phase-name">Pre-Operation Checklist</span><span class="s45-phase-count">9 checks</span></a>
         <a href="#s45-procedure"><span class="s45-phase-num">03</span><span class="s45-phase-name">Operating Procedure</span><span class="s45-phase-count">16 steps</span></a>
         <a href="#s45-post"><span class="s45-phase-num">04</span><span class="s45-phase-name">Post-Operation Checklist</span><span class="s45-phase-count">3 checks</span></a>
+        <a href="#s45-abnormal"><span class="s45-phase-num">05</span><span class="s45-phase-name">Abnormal Conditions</span><span class="s45-phase-count">5 conditions</span></a>
+        <a href="#s45-report"><span class="s45-phase-num">06</span><span class="s45-phase-name">Operating Report</span></a>
       </nav>
 
       <!-- PHASE 01: OVERVIEW & SAFETY -->
@@ -1326,6 +1328,37 @@
               </div>
             </li>
           </ol>
+
+          <section class="s45-sub" id="s45-conveyor-move" aria-labelledby="s45-conveyor-move-title">
+            <h4 id="s45-conveyor-move-title">Moving the Conveyor Manually</h4>
+            <p>The conveyor can be moved without running a conveyor job by using its calibration test in xTool Studio. Use this at step 6 to carry a card to the laser engraving area, or after step 16 to carry it out.</p>
+            <ol class="s45-steps">
+              <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">C1</span><p class="s45-text">Make sure no job is running, the belt path is clear, and hands are away from the laser processing area. Load the card on the right-hand infeed section of the conveyor.</p></div>
+              </li>
+              <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">C2</span><p class="s45-text">With the laser engraver connected in xTool Studio, click the device settings icon next to the device name.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/conv-01a.jpg" width="540" height="360" loading="lazy" alt="xTool Studio device panel with the device settings icon next to the device name highlighted"></button><figcaption>C2a</figcaption></figure>
+              </div>
+              </li>
+              <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">C3</span><p class="s45-text">In the Device settings window, click &ldquo;Parameter settings&rdquo; on the left-hand side.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/s4-s5/conv-02a.jpg" width="890" height="592" loading="lazy" alt="Device settings window with Parameter settings highlighted in the left-hand menu; serial number masked"></button><figcaption>C3a</figcaption></figure>
+              </div>
+              </li>
+              <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">C4</span><p class="s45-text">Several calibration tests are listed. Select the conveyor test.</p></div>
+              </li>
+              <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">C5</span><p class="s45-text">Run the test and watch the belt move the card. Repeat if needed until the card is in the laser engraving area. If the belt moves unexpectedly, press the emergency stop.</p></div>
+              </li>
+              <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">C6</span><p class="s45-text">Close the Device settings window and click &ldquo;Refresh background&rdquo; (step 7 above) so the camera view shows the card in its new position.</p></div>
+              </li>
+            </ol>
+          </section>
         </div>
       </article>
 
@@ -1349,6 +1382,90 @@
             <li class="s45-step"><label class="s45-check"><input type="checkbox"><span class="s45-num">2</span><span class="s45-text">Disconnect from the conveyor, either physically or through internet.</span></label></li>
             <li class="s45-step"><label class="s45-check"><input type="checkbox"><span class="s45-num">3</span><span class="s45-text">Power down the laser engraver.</span></label></li>
           </ol>
+        </div>
+      </article>
+
+      <!-- PHASE 05: ABNORMAL CONDITIONS -->
+      <article id="s45-abnormal" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Phase 05</span>
+          <h3>Abnormal Conditions &amp; Safe Responses</h3>
+        </header>
+        <div class="chapter-content">
+          <p>If any of these occur, make the machine safe first. Do not resume until the cause is fixed and the authorized lab personnel present agree. After an emergency stop, rotate the button to release it and repeat the pre-operation checklist.</p>
+          <table class="s45-table">
+            <thead><tr><th scope="col">Condition</th><th scope="col">What you notice</th><th scope="col">Safe response</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Fire or flare-up</th><td data-label="What you notice">Flame or sustained bright flare on the material during engraving.</td><td data-label="Safe response">Press the emergency stop immediately. Keep the protective shield enclosure closed. Use the lab fire extinguisher if needed, and notify the authorized lab personnel present.</td></tr>
+              <tr><th scope="row">Smoke escaping the protective enclosure</th><td data-label="What you notice">Smoke is visible outside the green shield, or the exhaust fan is not running.</td><td data-label="Safe response">Stop the job. Check that the exhaust pipe is fitted and unobstructed. Power down and have the fan and smoke outlet cleaned before the next use, tilting the machine slightly backward so debris stays off the circuit boards.</td></tr>
+              <tr><th scope="row">Shield raised, or a hand near the processing area</th><td data-label="What you notice">The shield sits more than 5 mm above the material, or someone reaches toward the laser while it is running.</td><td data-label="Safe response">Press the emergency stop. Do not reach in to correct the material. Once the laser has stopped, reposition the card, lower the shield, and restart from the check before processing.</td></tr>
+              <tr><th scope="row">Conveyor moves incorrectly</th><td data-label="What you notice">During the conveyor test the belt does not move, moves the wrong way, or carries the card out of position.</td><td data-label="Safe response">Press the emergency stop if the belt is still moving, and keep hands clear until it stops. Check the extension cable between the engraver and conveyor and clear the belt. Repeat the conveyor test before engraving.</td></tr>
+              <tr><th scope="row">Connection lost</th><td data-label="What you notice">xTool Studio shows &ldquo;Not connected&rdquo; or the camera view is missing.</td><td data-label="Safe response">Do not start a job. If one is running, stay with the machine and stop it from the HMI or with the emergency stop. Check the USB-A cord or Wi-Fi network, reconnect, and confirm the status reads &ldquo;Ready&rdquo;.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- PHASE 06: OPERATING REPORT -->
+      <article id="s45-report" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Phase 06</span>
+          <h3>Operating Report</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <h4>Task performed</h4>
+          <p>I ran a manual laser engrave on an aluminum business card using an image I imported from my own files. I moved the conveyor manually with the conveyor test to deliver the material, rather than running an automated conveyor job.</p>
+
+          <h4>Materials and equipment used</h4>
+          <ul>
+            <li>Aluminum business card, 0.2 mm thick</li>
+            <li>Station S4: xTool F1 Ultra 20W Fiber &amp; Diode Dual Laser Engraver, with its HMI touchscreen controller</li>
+            <li>Station S5: xTool Auto Streamline&trade; Conveyor</li>
+            <li>Computer running xTool Studio, connected to the engraver</li>
+            <li>Imported image file (bat logo)</li>
+          </ul>
+
+          <h4>Operating parameters observed</h4>
+          <dl class="s45-params">
+            <div><dt>Laser type</dt><dd>Fiber IR</dd></div>
+            <div><dt>Dot Duration (&micro;s)</dt><dd>150</dd></div>
+            <div><dt>Power (%)</dt><dd>80</dd></div>
+            <div><dt>DPI</dt><dd>400</dd></div>
+            <div><dt>Pass</dt><dd>1</dd></div>
+            <div><dt>Bitmap Mode</dt><dd>Jarvis</dd></div>
+            <div><dt>Engraving Mode</dt><dd>Bi-directional</dd></div>
+            <div><dt>Frequency (kHz)</dt><dd>30</dd></div>
+            <div><dt>Material thickness</dt><dd>0.2 mm</dd></div>
+            <div><dt>Graphic size</dt><dd>58.79 &times; 18.44 mm</dd></div>
+            <div><dt>Engraving time</dt><dd>57 s</dd></div>
+          </dl>
+          <p>The job ran in &ldquo;Process on flat surface&rdquo; mode. xTool Studio estimated 57 seconds and reported 57 seconds used.</p>
+
+          <h4>Results obtained</h4>
+          <p>The laser engraver did a great job on the aluminum cards. The job finished in a single pass, matching the estimated time.</p>
+
+          <h4>Problems encountered</h4>
+          <ul>
+            <li>The whole process took a while. The engraving itself was under a minute, so most of the time went to setup.</li>
+            <li>The software needed a lot of mouse clicks and confirmations: mode, material, laser settings, Process, Start, the HMI button, and Finished.</li>
+            <li>Moving the conveyor manually meant going through Device settings and Parameter settings to reach a calibration test, which is not an obvious place for it.</li>
+          </ul>
+
+          <h4>Lessons learned</h4>
+          <ul>
+            <li>Setup, not laser time, is what limits how quickly a single card can be made.</li>
+            <li>The conveyor test works as a manual way to deliver material, but the camera background has to be refreshed after the card moves.</li>
+            <li>The repeated confirmations are slow, but the last one at the HMI puts the operator at the machine, within reach of the emergency stop, when the laser starts.</li>
+          </ul>
+
+          <h4>Recommended improvements to the operating procedure</h4>
+          <ul>
+            <li>Add the manual conveyor steps to the SOP, with screenshots of the Parameter settings page and the conveyor test.</li>
+            <li>Save a project with the aluminum card material and laser parameters already set, so only the image and its position change between jobs.</li>
+            <li>Prepare the image file before going to the station.</li>
+            <li>For more than one card, evaluate the conveyor processing mode so the cards share one setup.</li>
+            <li>Keep the HMI confirmation and pre-operation checks as they are; save time in the software setup instead.</li>
+          </ul>
         </div>
       </article>
 
