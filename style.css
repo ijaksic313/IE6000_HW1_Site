@@ -1433,7 +1433,7 @@ img { max-width: 100%; display: block; }
 
 .s45-phases {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.6rem;
   margin-bottom: 2rem;
 }
@@ -1611,6 +1611,33 @@ img { max-width: 100%; display: block; }
   color: var(--color-muted);
 }
 
+/* Manual conveyor subsection */
+.s45-sub {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  scroll-margin-top: 90px;
+}
+.s45-sub h4, .s45-report h4 { color: var(--color-amber); font-size: 1.05rem; margin-bottom: 0.5rem; }
+
+/* Abnormal conditions table */
+.s45-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.55; }
+.s45-table th, .s45-table td {
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+.s45-table thead th { background: var(--color-bg); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; color: var(--color-muted); }
+.s45-table tbody th { width: 22%; font-family: var(--font-display); font-weight: 600; color: var(--color-amber); }
+.s45-table td:nth-child(2) { width: 30%; color: var(--color-muted); }
+
+/* Operating report */
+.s45-report h4:not(:first-child) { margin-top: 1.5rem; }
+.s45-report ul { list-style: disc; padding-left: 1.2rem; }
+.s45-report li { margin-bottom: 0.35rem; }
+.s45-report .s45-params { margin: 0 0 0.85rem; }
+
 /* Lightbox */
 .s45-lightbox {
   max-width: min(94vw, 1200px);
@@ -1642,6 +1669,12 @@ img { max-width: 100%; display: block; }
 @media (max-width: 720px) {
   .s45-phases { grid-template-columns: repeat(2, 1fr); }
   .s45-progress { grid-template-columns: 1fr; }
+  .s45-table thead { display: none; }
+  .s45-table tr, .s45-table tbody th, .s45-table td { display: block; }
+  .s45-table tbody th, .s45-table td:nth-child(2) { width: auto; }
+  .s45-table tr { margin-bottom: 0.75rem; border: 1px solid var(--color-border); }
+  .s45-table tbody th, .s45-table td { border: 0; padding: 0.6rem 0.9rem; }
+  .s45-table td::before { content: attr(data-label); display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-blue); }
   .s45-figs { grid-template-columns: 1fr; }
   .s45-figs--photo { grid-template-columns: repeat(2, 1fr); }
 }
