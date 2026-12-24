@@ -201,7 +201,7 @@ img { max-width: 100%; display: block; }
     overflow: hidden;
     transition: max-height 0.25s ease;
   }
-  .site-nav ul.is-open { max-height: 480px; }
+  .site-nav ul.is-open { max-height: 560px; }
   .site-nav li { width: 100%; }
   .site-nav a {
     display: block;
@@ -1678,6 +1678,33 @@ img { max-width: 100%; display: block; }
   .s45-figs { grid-template-columns: 1fr; }
   .s45-figs--photo { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ===========================================================
+   Program section
+   =========================================================== */
+.pgm-link { color: var(--color-blue); text-decoration: underline; text-underline-offset: 2px; }
+.pgm-link:hover { color: var(--color-amber); }
+.chapter-content .pgm-gap, .s45-report h4.pgm-gap { margin-top: 1.5rem; }
+.s45-table.pgm-table td, .s45-table.pgm-table td:nth-child(2) { width: auto; color: var(--color-text); }
+.pgm-table code { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-blue); }
+.pgm-flow {
+  overflow-x: auto;
+  padding: 1rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.pgm-flow svg { display: block; width: 100%; min-width: 720px; height: auto; }
+.pgm-flow text { fill: var(--color-muted); font-family: var(--font-body); font-size: 13.5px; text-anchor: middle; }
+.pgm-flow .pgm-strong { fill: var(--color-text); font-weight: 600; }
+.pgm-flow .pgm-label { fill: var(--color-amber); font-family: var(--font-mono); }
+.pgm-box { fill: var(--color-panel-raised); stroke: var(--color-border); stroke-width: 1.5; }
+.pgm-op { stroke: var(--color-blue); }
+.pgm-dec { stroke: var(--color-amber); }
+.pgm-end { stroke: #5FC98A; }
+.pgm-stop { stroke: var(--color-muted); stroke-dasharray: 5 4; }
+.pgm-arrow { fill: none; stroke: var(--color-muted); stroke-width: 1.5; }
+.pgm-flow marker path { fill: var(--color-muted); }
 
 /* ===========================================================
    Contact & Footer
