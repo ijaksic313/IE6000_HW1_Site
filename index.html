@@ -1677,7 +1677,7 @@
               <div class="s45-row"><span class="s45-num">10</span><p class="s45-text">Press the green xTool button on the HMI. This is the only HMI confirmation for the batch.</p></div>
               <div class="s45-figs">
                 <figure><button type="button" class="s45-zoom"><img src="images/program/prog-09.jpg" width="1400" height="744" loading="lazy" alt="Processing screen telling the operator to press the xTool button on the touchscreen controller"></button><figcaption>10a</figcaption></figure>
-                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-10.jpg" width="1400" height="744" loading="lazy" alt="First card being engraved, with 8 seconds used"></button><figcaption>10b</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-10.jpg" width="1400" height="744" loading="lazy" alt="First card being engraved"></button><figcaption>10b</figcaption></figure>
               </div>
             </li>
             <li class="s45-step">
@@ -1753,7 +1753,7 @@
           <table class="s45-table pgm-table">
             <thead><tr><th scope="col">Problem</th><th scope="col">Cause</th><th scope="col">Response</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Engraving was faint and hard to see</th><td data-label="Cause">The two lasers were out of alignment by quite a bit. I ruled out the parameters because they had not changed since earlier successful engraves.</td><td data-label="Response">Calibrated the laser engraver.</td></tr>
+              <tr><th scope="row">Engraving was faint and hard to see</th><td data-label="Cause">The two lasers were out of alignment by quite a bit. I ruled out the parameters because they had not changed since earlier successful engraves.</td><td data-label="Response">Calibrated the laser engraver with Arun. The engraving was clear afterward.</td></tr>
               <tr><th scope="row">Some cards were never engraved</th><td data-label="Cause">The card was half inside the camera view. The machine correctly did not engrave it, but the next conveyor move carried it out of view.</td><td data-label="Response">Still open. See the improvements in Part 05.</td></tr>
               <tr><th scope="row">Artwork was flipped on some cards</th><td data-label="Cause">&ldquo;Same-direction Processing&rdquo; was off.</td><td data-label="Response">Left as is, because the cards are blank and look the same either way up. Turn it on for cards that already have printing.</td></tr>
               <tr><th scope="row">&ldquo;Invert Color Recommended&rdquo; warning</th><td data-label="Cause">xTool Studio treats the card as a dark material.</td><td data-label="Response">Ignored on purpose. The engraving always comes out silver, because that is the color of the aluminum under the finish.</td></tr>
@@ -1772,20 +1772,9 @@
           <dl class="s45-params">
             <div><dt>Cards run</dt><dd>About 15</dd></div>
             <div><dt>Runs</dt><dd>3 of about 5 cards</dd></div>
-            <div><dt>Time per card</dt><dd>About 24 s</dd></div>
             <div><dt>HMI confirmations</dt><dd>1 per batch</dd></div>
             <div><dt>Emergency stops</dt><dd>0</dd></div>
           </dl>
-          <h4>Cycle time</h4>
-          <p>These times come from the run in the screenshots. I did not record exact times for the other runs, since they were trial runs.</p>
-          <table class="s45-table pgm-table">
-            <thead><tr><th scope="col">Cycle</th><th scope="col">Cards</th><th scope="col">Time used</th><th scope="col">Time per card</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">1</th><td data-label="Cards">1</td><td data-label="Time used">24 s</td><td data-label="Time per card">24 s</td></tr>
-              <tr><th scope="row">2</th><td data-label="Cards">2</td><td data-label="Time used">49 s</td><td data-label="Time per card">24.5 s</td></tr>
-            </tbody>
-          </table>
-          <p class="pgm-gap">The time per card stayed nearly the same with one card or two. This is the timer in xTool Studio, so the full cycle may be longer once moving the belt and recognizing cards are included.</p>
           <h4>Repeatability and quality</h4>
           <ul>
             <li>The only failures were cards caught half inside the camera view. Every card fully in view was engraved.</li>
