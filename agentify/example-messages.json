@@ -1,0 +1,35 @@
+{
+  "_note": "Messages from the December 22, 2026 test run, copied from the agent's task history. One internal reference (source_task_id) was removed, and {base} stands for the shared topic prefix. Arnold is a made-up customer.",
+  "task": {
+    "topic": "{base}/laser-engraver-agent/task",
+    "payload": {
+      "type": "task",
+      "sender": "business-card-agent",
+      "timestamp": "2026-12-22T20:42:19.162Z",
+      "task_id": "laser-6e46e479",
+      "machine_id": null,
+      "scope": {"type": "agent", "target": "laser-engraver-agent"},
+      "severity": null,
+      "agent_status": null,
+      "task_status": null,
+      "message": "Engrave the approved business card for Arnold. Design is in MIX knowledge object 155. Card size 3.5x2.0 in at 300 dpi.",
+      "data": {"job_id": "Arnold_20261222_2042", "ko_id": 155, "customer_name": "Arnold", "favorite_color": "red", "image_size_px": "1050x600", "image_size_in": "3.5x2.0", "image_dpi": 300}
+    }
+  },
+  "result": {
+    "topic": "{base}/laser-engraver-agent/result",
+    "payload": {
+      "type": "result",
+      "sender": "laser-engraver-agent",
+      "timestamp": "2026-12-22T20:48:33.355753Z",
+      "task_id": "laser-6e46e479",
+      "machine_id": null,
+      "scope": {"type": "agent", "target": "laser-engraver-agent"},
+      "severity": "info",
+      "agent_status": "available",
+      "task_status": "completed",
+      "message": "Engraving completed. Canvas cleared, card delivered and camera refreshed. Next card: absent.",
+      "data": {"result": "Engraving completed. Canvas cleared, card delivered and camera refreshed. Next card: absent.", "job_id": "Arnold_20261222_2042"}
+    }
+  }
+}

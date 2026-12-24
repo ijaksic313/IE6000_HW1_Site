@@ -35,6 +35,7 @@
         <li><a href="#xtool-conveyor">xTool Conveyor</a></li>
         <li><a href="#s4-s5-sop">Operate</a></li>
         <li><a href="#program">Program</a></li>
+        <li><a href="#agentify">Agentify</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -1467,6 +1468,7 @@
             <li>For more than one card, evaluate the conveyor processing mode so the cards share one setup.</li>
             <li>Keep the HMI confirmation and pre-operation checks as they are; save time in the software setup instead.</li>
           </ul>
+          <p class="pgm-gap"><strong>Update:</strong> In the later agent setup, a SwitchBot presses the HMI button, with Arun&rsquo;s approval and a person supervising. See <a class="pgm-link" href="#agentify">Agentify</a>.</p>
         </div>
       </article>
 
@@ -1801,7 +1803,7 @@
           <h3>Agent Interface</h3>
         </header>
         <div class="chapter-content s45-report">
-          <p>In Step 4, a Machine Agent will need a way to start this program and know what it is doing. This table shows how each item works today and the message an agent could use. The messages are proposed and do not exist yet.</p>
+          <p>In Step 4, a Machine Agent will need a way to start this program and know what it is doing. This table shows how each item works today and the message an agent could use. The messages were proposed at this stage. The working agent uses its own MQTT messages, described in <a class="pgm-link" href="#agentify">Agentify</a>.</p>
           <table class="s45-table pgm-table">
             <thead><tr><th scope="col">Interface item</th><th scope="col">Type</th><th scope="col">How it works today</th><th scope="col">Proposed message</th></tr></thead>
             <tbody>
@@ -1818,12 +1820,546 @@
           <h4>Limitations and gaps</h4>
           <ul>
             <li>The SDK is closed, so an agent has no direct way to send commands or read status.</li>
-            <li>Starting a job needs a person to press the HMI button. This is also a useful safety check and should stay.</li>
+            <li>Starting a job needs a person to press the HMI button. This is also a useful safety check and should stay. <strong>Update:</strong> the agent setup now uses a SwitchBot for this press, with Arun&rsquo;s approval and a person supervising. See <a class="pgm-link" href="#agentify">Agentify</a>.</li>
             <li>There is no card quantity setting. The job ends only when the belt is empty.</li>
             <li>The program does not report skipped cards.</li>
           </ul>
           <h4>Possible approach for Step 4</h4>
           <p>An agent could operate xTool Studio through its screen, by clicking buttons and reading the status text, while a person loads the cards and confirms the start at the HMI.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Circuit Trace Divider -->
+  <div class="section-trace-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 24" preserveAspectRatio="none">
+      <path d="M 0 12 L 350 12 L 365 22 L 600 22 L 615 12 L 1200 12" />
+      <circle cx="350" cy="12" r="3" />
+      <circle cx="615" cy="12" r="3" />
+    </svg>
+  </div>
+
+  <!-- AGENTIFY: LASER ENGRAVER MACHINE AGENT -->
+  <section id="agentify" class="section">
+    <div class="grid-backdrop" aria-hidden="true"></div>
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="eyebrow-line">
+          <span class="eyebrow-tick" aria-hidden="true"></span>
+          <span>IntelliMake Cell &middot; Stations S4 &amp; S5</span>
+        </div>
+        <h2>Agentify</h2>
+        <p class="section-sub">A computer use agent that runs the laser engraver and conveyor. It takes a task from another agent, gets the design from MIX, works through xTool Studio with the mouse and keyboard, and reports the result.</p>
+      </div>
+
+      <dl class="s45-meta">
+        <div class="spec-block"><dt class="spec-label">Agent</dt><dd class="spec-val">Laser engraver agent</dd></div>
+        <div class="spec-block"><dt class="spec-label">Type</dt><dd class="spec-val">Computer use agent</dd></div>
+        <div class="spec-block"><dt class="spec-label">Created and maintained by</dt><dd class="spec-val">Arun Thangapalam</dd></div>
+        <div class="spec-block"><dt class="spec-label">Fixes and testing</dt><dd class="spec-val">Ilija Jaksic</dd></div>
+      </dl>
+
+      <aside class="s45-safety agt-credit" aria-label="Code credit">
+        <h4>Whose code this is</h4>
+        <p>This agent was created and is maintained by Arun Thangapalam. I did not write most of its code. My work was finding and fixing problems so it runs more reliably, and those changes are listed in <a class="pgm-link" href="#agt-contributions">Part 09</a>. The rest of this section explains how his agent works.</p>
+      </aside>
+
+      <nav class="s45-phases" aria-label="Agentify parts">
+        <a href="#agt-task"><span class="s45-phase-num">01</span><span class="s45-phase-name">Use Case</span></a>
+        <a href="#agt-identity"><span class="s45-phase-num">02</span><span class="s45-phase-name">Identity &amp; Capabilities</span></a>
+        <a href="#agt-architecture"><span class="s45-phase-num">03</span><span class="s45-phase-name">Architecture</span></a>
+        <a href="#agt-mix"><span class="s45-phase-num">04</span><span class="s45-phase-name">MIX &amp; Messages</span></a>
+        <a href="#agt-evaluation"><span class="s45-phase-num">05</span><span class="s45-phase-name">Task Evaluation</span></a>
+        <a href="#agt-execution"><span class="s45-phase-num">06</span><span class="s45-phase-name">Task Execution</span></a>
+        <a href="#agt-states"><span class="s45-phase-num">07</span><span class="s45-phase-name">Status &amp; Events</span></a>
+        <a href="#agt-safety"><span class="s45-phase-num">08</span><span class="s45-phase-name">Safety</span></a>
+        <a href="#agt-contributions"><span class="s45-phase-num">09</span><span class="s45-phase-name">My Contributions</span></a>
+        <a href="#agt-testing"><span class="s45-phase-num">10</span><span class="s45-phase-name">Testing &amp; Demo</span></a>
+        <a href="#agt-reflection"><span class="s45-phase-num">11</span><span class="s45-phase-name">Knowledge &amp; Reflection</span></a>
+      </nav>
+
+      <article id="agt-task" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 01</span>
+          <h3>Use Case &amp; Requirements</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <p>The F1 Ultra has a closed SDK, so no program can send it commands directly. This agent works the way a person does. It looks at the xTool Studio screen, moves the mouse, types, and checks what happened.</p>
+          <p>A customer&rsquo;s business card design is approved and saved in MIX by another agent. The laser engraver agent then receives the task, engraves the card, delivers it on the conveyor, and reports the result.</p>
+          <h4>What the agent has to do</h4>
+          <ul>
+            <li>Take tasks from other agents and Infoboard, one at a time.</li>
+            <li>Get the correct design from MIX.</li>
+            <li>Fit the design to the real card, using the camera view.</li>
+            <li>Start the job only when xTool Studio shows it is ready.</li>
+            <li>Check each stage before moving to the next one.</li>
+            <li>Stop and ask for a person when it is unsure.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="agt-identity" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 02</span>
+          <h3>Identity &amp; Capabilities</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <h4>Digital identity</h4>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Agent ID</th><td data-label="Value"><code>laser-engraver-agent</code></td></tr>
+              <tr><th scope="row">Machine ID</th><td data-label="Value">Not assigned yet, so the agent reports <code>null</code></td></tr>
+              <tr><th scope="row">Machines</th><td data-label="Value">S4: xTool F1 Ultra 20W Fiber &amp; Diode Dual Laser Engraver. S5: xTool Auto Streamline&trade; Conveyor.</td></tr>
+              <tr><th scope="row">Location and role</th><td data-label="Value">IntelliMake cell. Engraves approved designs on business cards and delivers them.</td></tr>
+              <tr><th scope="row">Interfaces</th><td data-label="Value">MQTT for tasks and status, MIX for designs, the xTool Studio screen for control, and a SwitchBot for the HMI button</td></tr>
+              <tr><th scope="row">Who can send tasks</th><td data-label="Value">Accounts allowed by the MQTT broker. Tasks so far came from the design agents and Infoboard.</td></tr>
+              <tr><th scope="row">Availability</th><td data-label="Value">Reported live as available, busy, blocked, or offline</td></tr>
+            </tbody>
+          </table>
+          <h4>Capabilities</h4>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Tasks</th><td data-label="Value">Engrave a MIX design on a metal business card. Download or read a MIX knowledge object.</td></tr>
+              <tr><th scope="row">Required inputs</th><td data-label="Value">A unique task ID, an instruction, and a MIX knowledge object with an image</td></tr>
+              <tr><th scope="row">Material</th><td data-label="Value">0.2 mm aluminum business card, using the 1/64&Prime; (0.2 mm) Black Metal Business Card preset</td></tr>
+              <tr><th scope="row">Output</th><td data-label="Value">One engraved, centered card, moved out of the engraving area</td></tr>
+              <tr><th scope="row">Limits</th><td data-label="Value">220 &times; 220 mm work area. The artwork must fit inside the card with a 1 mm margin.</td></tr>
+              <tr><th scope="row">Task time</th><td data-label="Value">About 5 to 9 minutes for the 7 completed engraving tasks. The laser ran for 1 minute 3 seconds in the example run in Part 06.</td></tr>
+              <tr><th scope="row">Needs before starting</th><td data-label="Value">The pre-operation checklist, cards on the infeed, xTool Studio maximized on a 1920 &times; 1080 screen, and an authorized person present</td></tr>
+              <tr><th scope="row">Unavailable when</th><td data-label="Value">Another task is running, the equipment state is unconfirmed, or the agent is offline</td></tr>
+            </tbody>
+          </table>
+          <p class="pgm-gap">The same information is saved as a <a class="pgm-link" href="https://github.com/ijaksic313/IE6000_HW1_Site/blob/main/agentify/machine-profile.json">machine-readable profile</a>. I wrote it as documentation. The agent does not publish it yet.</p>
+        </div>
+      </article>
+
+      <article id="agt-architecture" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 03</span>
+          <h3>Architecture &amp; Design</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <p>The agent runs on the computer connected to the engraver. It repeats five steps until the job is verified or stopped.</p>
+          <div class="pgm-flow" tabindex="0" role="group" aria-label="Agent architecture diagram, scrollable on small screens">
+            <svg viewBox="0 0 880 530" role="img" aria-labelledby="agtArchTitle">
+              <title id="agtArchTitle">Architecture: task senders publish to the MQTT broker, which exchanges messages with the agent. The agent gets designs from MIX, asks Gemini Flash for decisions, controls xTool Studio, and triggers a SwitchBot that presses the HMI button. A person supervises the agent and the machine.</title>
+              <defs><marker id="agtArch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+              <rect class="pgm-box " x="20" y="20" width="200" height="70" rx="4"/><text x="120.0" y="51.0" class="pgm-strong">Task senders</text><text x="120.0" y="69.0">design agents, Infoboard</text>
+              <rect class="pgm-box " x="20" y="170" width="200" height="70" rx="4"/><text x="120.0" y="201.0" class="pgm-strong">MQTT broker</text><text x="120.0" y="219.0">tasks, status, results</text>
+              <rect class="pgm-box " x="20" y="320" width="200" height="70" rx="4"/><text x="120.0" y="351.0" class="pgm-strong">MIX</text><text x="120.0" y="369.0">knowledge objects, designs</text>
+              <rect class="pgm-box pgm-dec" x="300" y="20" width="280" height="370" rx="4"/><text class="pgm-strong" x="440" y="48">Laser engraver agent</text>
+              <rect class="pgm-box " x="345" y="64" width="215" height="50" rx="4"/><text x="452.5" y="85.0" class="pgm-strong">1. Observe</text><text x="452.5" y="103.0">screenshot, tag controls</text>
+              <rect class="pgm-box " x="345" y="128" width="215" height="50" rx="4"/><text x="452.5" y="149.0" class="pgm-strong">2. Decide</text><text x="452.5" y="167.0">model picks one action</text>
+              <rect class="pgm-box " x="345" y="192" width="215" height="50" rx="4"/><text x="452.5" y="213.0" class="pgm-strong">3. Check</text><text x="452.5" y="231.0">rules allow or block it</text>
+              <rect class="pgm-box " x="345" y="256" width="215" height="50" rx="4"/><text x="452.5" y="277.0" class="pgm-strong">4. Act</text><text x="452.5" y="295.0">mouse, keyboard, or tool</text>
+              <rect class="pgm-box " x="345" y="320" width="215" height="50" rx="4"/><text x="452.5" y="341.0" class="pgm-strong">5. Verify</text><text x="452.5" y="359.0">look for the result</text>
+              <rect class="pgm-box " x="660" y="118" width="200" height="70" rx="4"/><text x="760.0" y="149.0" class="pgm-strong">Gemini Flash</text><text x="760.0" y="167.0">reads the screen</text>
+              <rect class="pgm-box " x="660" y="246" width="200" height="60" rx="4"/><text x="760.0" y="272.0" class="pgm-strong">xTool Studio</text><text x="760.0" y="290.0">on the computer</text>
+              <rect class="pgm-box " x="660" y="340" width="200" height="60" rx="4"/><text x="760.0" y="366.0" class="pgm-strong">SwitchBot</text><text x="760.0" y="384.0">presses the HMI button</text>
+              <rect class="pgm-box pgm-end" x="660" y="440" width="200" height="70" rx="4"/><text x="760.0" y="471.0" class="pgm-strong">F1 Ultra and conveyor</text><text x="760.0" y="489.0">stations S4 and S5</text>
+              <rect class="pgm-box pgm-op" x="300" y="440" width="280" height="70" rx="4"/><text x="440.0" y="471.0" class="pgm-strong">Person supervising</text><text x="440.0" y="489.0">loads cards, can stop the task</text>
+              <path class="pgm-arrow" d="M120 90 V168" marker-end="url(#agtArch)"/>
+              <path class="pgm-arrow" d="M220 205 H298" marker-start="url(#agtArch)" marker-end="url(#agtArch)"/>
+              <path class="pgm-arrow" d="M220 355 H298" marker-start="url(#agtArch)" marker-end="url(#agtArch)"/>
+              <path class="pgm-arrow" d="M345 345 H322 V89 H343" marker-end="url(#agtArch)"/>
+              <path class="pgm-arrow" d="M560 153 H658" marker-start="url(#agtArch)" marker-end="url(#agtArch)"/>
+              <path class="pgm-arrow" d="M560 276 H658" marker-start="url(#agtArch)" marker-end="url(#agtArch)"/>
+              <path class="pgm-arrow" d="M560 290 H620 V370 H658" marker-end="url(#agtArch)"/>
+              <path class="pgm-arrow" d="M760 400 V438" marker-end="url(#agtArch)"/>
+              <path class="pgm-arrow" d="M860 276 H872 V475 H862" marker-end="url(#agtArch)"/>
+              <path class="pgm-arrow" d="M440 440 V392" marker-end="url(#agtArch)"/>
+              <path class="pgm-arrow" d="M580 475 H658" marker-end="url(#agtArch)"/>
+            </svg>
+          </div>
+          <h4>Main parts</h4>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Vision</th><td data-label="What it does">Finds buttons, fields, the card, and the artwork in a screenshot, and gives each control a letter tag</td></tr>
+              <tr><th scope="row">Model</th><td data-label="What it does">Gemini Flash reads the tagged screenshot and picks the next action. The design allows other models to be added, but Gemini is the only one connected today.</td></tr>
+              <tr><th scope="row">Orchestrator</th><td data-label="What it does">Runs the loop, checks every proposed action against the rules, and decides when a stage is done</td></tr>
+              <tr><th scope="row">Skills</th><td data-label="What it does">JSON files with the approved procedure, the evidence each stage needs, and the tools it may use</td></tr>
+              <tr><th scope="row">Tools</th><td data-label="What it does">Fixed actions for xTool Studio, MIX, and the SwitchBot, such as refreshing the camera or feeding a card</td></tr>
+              <tr><th scope="row">Task history</th><td data-label="What it does">A local database of every task and result, so a restart never repeats a job</td></tr>
+            </tbody>
+          </table>
+          <p class="pgm-gap">The model only suggests actions. The code decides whether an action is allowed, and the laser settings come from the xTool material preset.</p>
+        </div>
+      </article>
+
+      <article id="agt-mix" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 04</span>
+          <h3>MIX &amp; Messages</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <p>The agent uses two connections. MQTT carries short JSON messages about tasks and status. MIX stores the knowledge objects, and each task gives the ID of the one that holds the design.</p>
+          <h4>Topics</h4>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Topic</th><th scope="col">Direction</th><th scope="col">Purpose</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Task</th><td data-label="Direction">Agent receives</td><td data-label="Purpose"><code>{base}/laser-engraver-agent/task</code><br>The only topic that can start work</td></tr>
+              <tr><th scope="row">Status</th><td data-label="Direction">Agent publishes</td><td data-label="Purpose"><code>{base}/laser-engraver-agent/status</code><br>Availability and progress</td></tr>
+              <tr><th scope="row">Result</th><td data-label="Direction">Agent publishes</td><td data-label="Purpose"><code>{base}/laser-engraver-agent/result</code><br>Completed, failed, or rejected</td></tr>
+              <tr><th scope="row">General and alerts</th><td data-label="Direction">Agent receives</td><td data-label="Purpose"><code>{base}/general</code>, <code>{base}/alerts</code><br>Information only. They never move the machine.</td></tr>
+            </tbody>
+          </table>
+          <p class="pgm-gap"><code>{base}</code> stands for the cell&rsquo;s shared topic prefix, which is left out here.</p>
+          <h4>Example task</h4>
+          <p>This task started the test run shown in Part 06. Arnold is a made-up customer. Every message uses the same 11 fields. Three empty ones and some of the design details are left out here.</p>
+          <pre class="agt-code" tabindex="0"><code>{
+  "type": "task",
+  "sender": "business-card-agent",
+  "timestamp": "2026-12-22T20:42:19.162Z",
+  "task_id": "laser-6e46e479",
+  "machine_id": null,
+  "scope": {"type": "agent", "target": "laser-engraver-agent"},
+  "message": "Engrave the approved business card for Arnold.
+              Design is in MIX knowledge object 155. ...",
+  "data": {"job_id": "Arnold_20261222_2042", "ko_id": 155, ...}
+}</code></pre>
+          <p>The <a class="pgm-link" href="https://github.com/ijaksic313/IE6000_HW1_Site/blob/main/agentify/example-messages.json">task and result messages</a> are in the GitHub folder.</p>
+          <h4>Connecting and disconnecting</h4>
+          <ul>
+            <li>The agent signs in with its own account over an encrypted connection. It reports online only after the broker confirms its subscriptions.</li>
+            <li>It reports offline when it shuts down. If it drops unexpectedly, the broker sends the offline message for it.</li>
+            <li>After a lost connection it reconnects by itself and does not repeat any task.</li>
+            <li>If its MIX login expires, it signs in again once. If that fails, it reports the error.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="agt-evaluation" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 05</span>
+          <h3>Task Evaluation</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <p>The agent checks a task when it arrives, then again at each stage, because some answers can only be seen on the screen.</p>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Question</th><th scope="col">How the agent checks</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Is the message valid?</th><td data-label="How the agent checks">It must have all 11 fields, a task ID, and this agent as the target. Anything else is ignored and logged.</td></tr>
+              <tr><th scope="row">Has it been done before?</th><td data-label="How the agent checks">The task ID is compared with the task history. A repeated ID never runs again.</td></tr>
+              <tr><th scope="row">Can the agent do it?</th><td data-label="How the agent checks">The model matches the request to an available skill. The code refuses skills and tools that are not set up.</td></tr>
+              <tr><th scope="row">Is anything missing?</th><td data-label="How the agent checks">The model asks one short question if a needed detail is missing.</td></tr>
+              <tr><th scope="row">Is the machine ready?</th><td data-label="How the agent checks">xTool Studio must show Ready, with the belt stopped and a blank card in view.</td></tr>
+              <tr><th scope="row">Is it within limits?</th><td data-label="How the agent checks">The material preset must match, and the artwork must fit inside the card.</td></tr>
+            </tbody>
+          </table>
+          <h4>How it responds</h4>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Response</th><th scope="col">What the agent reports</th><th scope="col">Example reason</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Accept</th><td data-label="What the agent reports"><code>accepted</code></td><td data-label="Example reason">&ldquo;Task accepted.&rdquo;</td></tr>
+              <tr><th scope="row">Reject</th><td data-label="What the agent reports"><code>rejected</code></td><td data-label="Example reason">&ldquo;Task ID already recorded; no work was repeated.&rdquo;</td></tr>
+              <tr><th scope="row">Request information</th><td data-label="What the agent reports"><code>waiting</code></td><td data-label="Example reason">The question it needs answered</td></tr>
+              <tr><th scope="row">Request human approval</th><td data-label="What the agent reports"><code>waiting</code></td><td data-label="Example reason">Asks a person to press the button, in manual mode</td></tr>
+              <tr><th scope="row">Temporarily unavailable</th><td data-label="What the agent reports"><code>waiting</code></td><td data-label="Example reason">&ldquo;Queued. Waiting for equipment inspection.&rdquo;</td></tr>
+            </tbody>
+          </table>
+          <p class="pgm-gap">For a request it does not support, the agent sends no machine input, but it does not send a clean rejection either. It reports the problem and stays open until a person stops the task.</p>
+        </div>
+      </article>
+
+      <article id="agt-execution" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 06</span>
+          <h3>Task Execution</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <p>An engraving task runs through nine fixed stages. Each stage needs its own evidence before the next one unlocks. This is the approved program, and the model cannot change it.</p>
+          <p>The screenshots are the agent&rsquo;s own working images from the December 22 test run, which took 6 minutes 14 seconds. The red boxes and letters are how it labels what it finds on the screen. Click any screenshot to enlarge it.</p>
+          <ol class="s45-steps">
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">1</span><p class="s45-text"><strong>Open and clear the workspace.</strong> The canvas is empty and the device shows Ready.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/agentify/agent-01.jpg" width="1400" height="744" loading="lazy" alt="Empty xTool Studio canvas showing the belt with no card"></button><figcaption>1</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">2</span><p class="s45-text"><strong>Refresh and locate a blank card.</strong> If no card is in view, the agent feeds the belt for 2.7 seconds, then refreshes the camera.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/agentify/agent-02.jpg" width="1400" height="744" loading="lazy" alt="Camera view after feeding, with a blank black card found on the belt"></button><figcaption>2</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">3</span><p class="s45-text"><strong>Confirm mode and material.</strong> The mode is &ldquo;Process on flat surface&rdquo; and the preset is the 0.2 mm Black Metal Business Card.</p></div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">4</span><p class="s45-text"><strong>Download and import the design.</strong> The imported file must be the one downloaded from MIX for this task.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/agentify/agent-03.jpg" width="1400" height="744" loading="lazy" alt="Arnold design imported on the canvas, not yet lined up with the card"></button><figcaption>4</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">5</span><p class="s45-text"><strong>Size and center the artwork.</strong> The agent matches the card&rsquo;s position and angle. The artwork must be centered and fully inside the card.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/agentify/agent-04.jpg" width="1400" height="744" loading="lazy" alt="Arnold design centered on the card at a 0.36 degree angle"></button><figcaption>5</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">6</span><p class="s45-text"><strong>Preview and request Start.</strong> The agent clicks Process, checks the preview, and clicks Start once.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/agentify/agent-05.jpg" width="1400" height="744" loading="lazy" alt="Check before processing screen with the Arnold design"></button><figcaption>6a</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/agentify/agent-06.jpg" width="1400" height="744" loading="lazy" alt="Processing screen showing Ready and asking for the button on the touchscreen controller"></button><figcaption>6b</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">7</span><p class="s45-text"><strong>Start and wait for completion.</strong> The SwitchBot presses the HMI button. The agent waits for the completion screen.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/agentify/agent-07.jpg" width="1400" height="744" loading="lazy" alt="Processing screen showing Complete with 1 minute 3 seconds used"></button><figcaption>7</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">8</span><p class="s45-text"><strong>Finish and inspect.</strong> The agent clears the canvas, refreshes the camera, and checks that the engraving is visible.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/agentify/agent-08.jpg" width="1400" height="744" loading="lazy" alt="Camera view of the finished Arnold card on the belt"></button><figcaption>8</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">9</span><p class="s45-text"><strong>Deliver the card.</strong> The conveyor moves the card out. The agent confirms the card is gone and the belt has stopped.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/agentify/agent-09.jpg" width="1400" height="744" loading="lazy" alt="Camera view with the finished card gone from the belt"></button><figcaption>9</figcaption></figure>
+              </div>
+            </li>
+          </ol>
+          <h4>The SwitchBot start</h4>
+          <p>The laser will not start until someone presses the green button on the HMI. To automate this, the agent triggers a small Bluetooth SwitchBot whose arm presses the real button. This was Arun Thangapalam&rsquo;s idea, and he approved it in place of a person pressing the button.</p>
+          <ul>
+            <li>The agent presses only when xTool Studio is waiting for the button on the current job and shows no alarms.</li>
+            <li>It presses once per job. If it cannot confirm the press worked, it does not press again.</li>
+            <li>A manual mode is also available, where the agent asks a person to press the button.</li>
+            <li>The SwitchBot is light and is not secured yet, so a person holds it on the HMI while it presses.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="agt-states" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 07</span>
+          <h3>Status &amp; Events</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <div class="pgm-flow" tabindex="0" role="group" aria-label="Agent state diagram, scrollable on small screens">
+            <svg viewBox="0 0 880 500" role="img" aria-labelledby="agtStateTitle">
+              <title id="agtStateTitle">State model: offline, available, accepted, running, then completed and back to available. Running can move to waiting or failed. A failed task returns to available, or to blocked when the equipment state is unconfirmed.</title>
+              <defs><marker id="agtState" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+              <rect class="pgm-box pgm-stop" x="20" y="30" width="160" height="60" rx="4"/><text x="100.0" y="56.0" class="pgm-strong">Offline</text><text x="100.0" y="74.0">not connected</text>
+              <rect class="pgm-box pgm-end" x="240" y="30" width="160" height="60" rx="4"/><text x="320.0" y="56.0" class="pgm-strong">Available</text><text x="320.0" y="74.0">ready for a task</text>
+              <rect class="pgm-box " x="460" y="30" width="160" height="60" rx="4"/><text x="540.0" y="56.0" class="pgm-strong">Accepted</text><text x="540.0" y="74.0">task claimed</text>
+              <rect class="pgm-box " x="680" y="30" width="180" height="60" rx="4"/><text x="770.0" y="56.0" class="pgm-strong">Running</text><text x="770.0" y="74.0">working through stages</text>
+              <rect class="pgm-box pgm-end" x="460" y="160" width="160" height="60" rx="4"/><text x="540.0" y="186.0" class="pgm-strong">Completed</text><text x="540.0" y="204.0">result verified</text>
+              <rect class="pgm-box pgm-op" x="680" y="290" width="180" height="70" rx="4"/><text x="770.0" y="312.0" class="pgm-strong">Waiting</text><text x="770.0" y="330.0">needs a person or</text><text x="770.0" y="348.0">information</text>
+              <rect class="pgm-box pgm-dec" x="460" y="295" width="160" height="60" rx="4"/><text x="540.0" y="321.0" class="pgm-strong">Failed</text><text x="540.0" y="339.0">reason reported</text>
+              <rect class="pgm-box pgm-dec" x="240" y="420" width="160" height="60" rx="4"/><text x="320.0" y="446.0" class="pgm-strong">Blocked</text><text x="320.0" y="464.0">inspect equipment</text>
+              <path class="pgm-arrow" d="M180 60 H238" marker-end="url(#agtState)"/>
+              <path class="pgm-arrow" d="M400 60 H458" marker-end="url(#agtState)"/>
+              <path class="pgm-arrow" d="M620 60 H678" marker-end="url(#agtState)"/>
+              <path class="pgm-arrow" d="M715 90 V190 H622" marker-end="url(#agtState)"/>
+              <path class="pgm-arrow" d="M810 90 V288" marker-start="url(#agtState)" marker-end="url(#agtState)"/>
+              <path class="pgm-arrow" d="M680 325 H622" marker-end="url(#agtState)"/>
+              <path class="pgm-arrow" d="M745 90 V255 H560 V293" marker-end="url(#agtState)"/>
+              <text class="pgm-label" x="652" y="316">Stop</text>
+              <path class="pgm-arrow" d="M460 190 H350 V92" marker-end="url(#agtState)"/>
+              <path class="pgm-arrow" d="M460 325 H290 V92" marker-end="url(#agtState)"/>
+              <text class="pgm-label" x="375" y="316">Safe</text>
+              <path class="pgm-arrow" d="M540 355 V450 H402" marker-end="url(#agtState)"/>
+              <text class="pgm-label" x="470" y="441">Unsure</text>
+            </svg>
+          </div>
+          <p class="pgm-gap">Every report has a timestamp, the task ID, a severity, and a short message. The assignment&rsquo;s list of states maps to the agent&rsquo;s like this:</p>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Assignment state</th><th scope="col">Agent status</th><th scope="col">Task status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Offline</th><td data-label="Agent status"><code>offline</code></td><td data-label="Task status">None</td></tr>
+              <tr><th scope="row">Available</th><td data-label="Agent status"><code>available</code></td><td data-label="Task status">None</td></tr>
+              <tr><th scope="row">Preparing, Ready, Running</th><td data-label="Agent status"><code>busy</code></td><td data-label="Task status"><code>accepted</code>, then <code>running</code>, with the current step in the message</td></tr>
+              <tr><th scope="row">Awaiting information or approval</th><td data-label="Agent status"><code>busy</code></td><td data-label="Task status"><code>waiting</code>, with the question or request in the message</td></tr>
+              <tr><th scope="row">Paused</th><td data-label="Agent status"><code>busy</code></td><td data-label="Task status"><code>waiting</code>. The agent holds after repeated failures. It cannot resume, so a person stops the task and sends it again.</td></tr>
+              <tr><th scope="row">Completed</th><td data-label="Agent status"><code>available</code></td><td data-label="Task status"><code>completed</code></td></tr>
+              <tr><th scope="row">Faulted</th><td data-label="Agent status"><code>available</code> or <code>blocked</code></td><td data-label="Task status"><code>failed</code>, with the reason</td></tr>
+              <tr><th scope="row">Unavailable</th><td data-label="Agent status"><code>blocked</code></td><td data-label="Task status"><code>waiting</code> for any queued tasks</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article id="agt-safety" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 08</span>
+          <h3>Safety &amp; Governance</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <p>The agent works inside xTool Studio, so the machine&rsquo;s own protections stay in place. The emergency stop, access key, and protective shield do not depend on the agent.</p>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Actions</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Automatic</th><td data-label="Actions">Read the screen, refresh the camera, download and import the design, place the artwork, feed and deliver cards, and click Process and Start. The SwitchBot press is also automatic, with Arun&rsquo;s approval.</td></tr>
+              <tr><th scope="row">Needs a person</th><td data-label="Actions">Approve the design before the task is sent. Complete the pre-operation checklist, load cards, lower the shield, and supervise the whole job. Press the HMI button in manual mode. Inspect the machine after an uncertain stop.</td></tr>
+              <tr><th scope="row">Prohibited</th><td data-label="Actions">Bypass a guard, key, or emergency stop. Change the preset laser power or speed. Press Start twice for one job. Repeat a finished or interrupted task. Report success without evidence.</td></tr>
+            </tbody>
+          </table>
+          <h4>What makes the agent stop and hold</h4>
+          <ul>
+            <li>A person presses Stop task on the agent&rsquo;s on-screen bar.</li>
+            <li>The same action fails 3 times, or 10 steps in a row make no progress.</li>
+            <li>The conveyor stop click could not be sent. This is reported as critical.</li>
+            <li>A task ends while the equipment state is unconfirmed. Later tasks stay queued.</li>
+          </ul>
+          <p class="pgm-gap">Stop task only stops the agent. It does not stop the laser. For anything unsafe, press the emergency stop and follow <a class="pgm-link" href="#s45-abnormal">Abnormal Conditions</a>. The agent cannot see the shield, the exhaust, or smoke, so a person must always be there.</p>
+        </div>
+      </article>
+
+      <article id="agt-contributions" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 09</span>
+          <h3>My Contributions</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <p>Arun built the agent. I ran it on the real machine, found where it got stuck, and worked on these fixes on December 14 and 15. The next five engraving tasks had all of them, and all five completed.</p>
+          <h4>1. Camera refresh and waiting</h4>
+          <p><strong>Problem:</strong> The agent refreshed the camera over and over, even with the card in plain view. It read the loading ring as an error and clicked again, which restarted the ring.</p>
+          <ul>
+            <li>It now clicks once and waits for the button to return to normal, instead of using a fixed delay.</li>
+            <li>It can confirm the picture from the &ldquo;Image capture succeeded&rdquo; message.</li>
+            <li>It types a file path only after the file window has opened.</li>
+            <li>It holds for a person after 3 failures of one action or 10 steps without progress. Before, it could retry forever.</li>
+          </ul>
+          <h4>2. Device settings buttons</h4>
+          <p><strong>Problem:</strong> The conveyor route clicked &ldquo;Device settings&rdquo; instead of &ldquo;Parameter settings&rdquo;, one item too high, and stopped before moving the belt. The Windows taskbar shifted every click up by 30 pixels, and the window was still loading.</p>
+          <ul>
+            <li>I measured the button positions with the agent&rsquo;s own vision tool and saved them by name.</li>
+            <li>The agent waits for the window to settle, then clicks the button twice to be sure.</li>
+          </ul>
+          <div class="s45-figs">
+            <figure><button type="button" class="s45-zoom"><img src="images/agentify/fix-device-settings.jpg" width="940" height="640" loading="lazy" alt="Device settings window with Parameter settings correctly selected. The device name is covered."></button><figcaption>Fix 2</figcaption></figure>
+          </div>
+          <h4>3. Image centering and angle</h4>
+          <p><strong>Problem:</strong> When a card sat at an angle, the agent rotated the artwork to match but then could not find it on the screen. One run got stuck. Another set the angle back to 0&deg; and engraved a card slightly crooked.</p>
+          <ul>
+            <li>The agent can now find the artwork&rsquo;s outline at any angle.</li>
+            <li>It compares the artwork and card angles, and will not continue if they differ by more than 1&deg;.</li>
+          </ul>
+          <div class="s45-figs">
+            <figure><button type="button" class="s45-zoom"><img src="images/agentify/fix-angle.jpg" width="880" height="580" loading="lazy" alt="Rotated artwork on a tilted card, used as a test image for the angle fix. The white lines are where the agent&rsquo;s own boxes were removed."></button><figcaption>Fix 3</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article id="agt-testing" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 10</span>
+          <h3>Testing &amp; Demonstration</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <dl class="s45-params">
+            <div><dt>Tasks recorded</dt><dd>24</dd></div>
+            <div><dt>Engravings completed</dt><dd>7</dd></div>
+            <div><dt>MIX lookups completed</dt><dd>2</dd></div>
+            <div><dt>Stopped by a person</dt><dd>15</dd></div>
+          </dl>
+          <p>Most of the stopped tasks came from finding and fixing the problems in Part 09. The last five engraving tasks, three on December 15 and two on December 22, needed no manual correction. A person still held the SwitchBot.</p>
+          <h4>Test scenarios</h4>
+          <p>Offline tests run the agent&rsquo;s code with a simulated screen, broker, and machine.</p>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Expected</th><th scope="col">Observed</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Valid task</th><td data-label="Expected">Accept and run all nine stages</td><td data-label="Observed"><strong>Live:</strong> passed on 7 engraving tasks</td></tr>
+              <tr><th scope="row">Successful completion</th><td data-label="Expected">Report completed with the final state</td><td data-label="Observed"><strong>Live:</strong> &ldquo;Engraving completed. Canvas cleared, card delivered and camera refreshed.&rdquo;</td></tr>
+              <tr><th scope="row">Interrupted task</th><td data-label="Expected">Stop, clean up, and report failed</td><td data-label="Observed"><strong>Live:</strong> 15 stops reported as failed. Two also asked for an equipment check.</td></tr>
+              <tr><th scope="row">Outside operating limits</th><td data-label="Expected">Refuse the value and give a reason</td><td data-label="Observed"><strong>Live:</strong> refused an 88.9 mm width that did not fit the card, then used 83.73 mm</td></tr>
+              <tr><th scope="row">Missing information</th><td data-label="Expected">Ask, wait, and send no input</td><td data-label="Observed"><strong>Not yet run live.</strong> Offline test passes.</td></tr>
+              <tr><th scope="row">Outside its capabilities</th><td data-label="Expected">Refuse and give a reason</td><td data-label="Observed"><strong>Not yet run live.</strong> An offline test confirms that skills and tools that are not set up are refused.</td></tr>
+              <tr><th scope="row">Machine unavailable</th><td data-label="Expected">Keep the task in the queue</td><td data-label="Observed"><strong>Not yet run live.</strong> Offline queue and inspection tests pass.</td></tr>
+              <tr><th scope="row">Human approval</th><td data-label="Expected">Wait for a person to press the button</td><td data-label="Observed"><strong>Not yet run live</strong> in manual mode. Offline test passes.</td></tr>
+              <tr><th scope="row">Lost MIX connection</th><td data-label="Expected">Report the error and recover</td><td data-label="Observed"><strong>Live, partly:</strong> one design download failed and worked on the next try. A full outage is not yet run live.</td></tr>
+              <tr><th scope="row">Lost MQTT connection</th><td data-label="Expected">Reconnect without repeating tasks</td><td data-label="Observed"><strong>Not yet run live.</strong> Offline tests cover restarts and repeated messages, but not a dropped connection.</td></tr>
+            </tbody>
+          </table>
+          <h4>Offline test results</h4>
+          <p>The suite has 179 tests. In the latest check, 7 failed. All seven follow the conveyor route and still expect one click where my fix now clicks twice. With the extra click removed in a test copy, all seven passed, so the tests need updating. One more test needs the full installation and could not run in that copy.</p>
+          <h4>Issue log</h4>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Issue</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Endless camera refresh</th><td data-label="Status">Fixed and confirmed live</td></tr>
+              <tr><th scope="row">Wrong button in Device settings</th><td data-label="Status">Fixed and confirmed live</td></tr>
+              <tr><th scope="row">Artwork lost or crooked at an angle</th><td data-label="Status">Fixed and confirmed live</td></tr>
+              <tr><th scope="row">Model timeouts and unreadable replies</th><td data-label="Status">Open. The agent retries and sends no input.</td></tr>
+              <tr><th scope="row">Seven outdated offline tests</th><td data-label="Status">Open. They need to expect the second click.</td></tr>
+              <tr><th scope="row">SwitchBot is not secured</th><td data-label="Status">Open. A person holds it.</td></tr>
+            </tbody>
+          </table>
+          <h4>End-to-end demonstration</h4>
+          <p>I demonstrated the agent live on December 15, in separate sessions for Arun and for my professor. The December 22 runs were extra testing, and one of them is documented step by step in Part 06.</p>
+        </div>
+      </article>
+
+      <article id="agt-reflection" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 11</span>
+          <h3>Knowledge, Setup &amp; Reflection</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <h4>Knowledge captured</h4>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Knowledge</th><th scope="col">Where it is</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Capability profile and messages</th><td data-label="Where it is">The <a class="pgm-link" href="https://github.com/ijaksic313/IE6000_HW1_Site/tree/main/agentify">agentify folder on GitHub</a></td></tr>
+              <tr><th scope="row">SOP and safety checklists</th><td data-label="Where it is"><a class="pgm-link" href="#s4-s5-sop">Operate</a></td></tr>
+              <tr><th scope="row">Approved program</th><td data-label="Where it is">The nine stages in Part 06</td></tr>
+              <tr><th scope="row">Faults and lessons</th><td data-label="Where it is">Parts 09 and 10</td></tr>
+              <tr><th scope="row">Designs</th><td data-label="Where it is">MIX knowledge objects, such as 155 for the example run</td></tr>
+              <tr><th scope="row">Run records</th><td data-label="Where it is">The agent&rsquo;s task history, step log, and screenshots, saved on the computer</td></tr>
+            </tbody>
+          </table>
+          <h4>Setup</h4>
+          <p>The source code is in Arun&rsquo;s private repository, so it is not linked here. I worked from a clone of it. With access, the setup is:</p>
+          <ul>
+            <li>Install Git, uv, and xTool Studio, then clone the repository and run <code>uv sync --locked</code>. Add <code>--extra switchbot</code> to use the SwitchBot.</li>
+            <li>Enter the Gemini, MQTT, and MIX account details in the private settings file, and choose the manual or SwitchBot start.</li>
+            <li>Open xTool Studio maximized on a 1920 &times; 1080 screen and connect the engraver.</li>
+            <li>Run <code>python src/agent.py --check</code>, then <code>python src/agent.py</code>. Wait for &ldquo;Agent online&rdquo; before sending a task.</li>
+          </ul>
+          <h4>What worked</h4>
+          <ul>
+            <li>The agent can run a closed machine through its normal software.</li>
+            <li>Checking each stage on the screen caught mistakes before the laser started.</li>
+            <li>The SwitchBot pressed the button reliably while someone held it steady.</li>
+          </ul>
+          <h4>What did not work at first</h4>
+          <ul>
+            <li>Fixed delays failed whenever xTool Studio was slower than expected.</li>
+            <li>Rotated cards confused the artwork detection.</li>
+            <li>Fixed button positions broke when the window size was slightly different.</li>
+          </ul>
+          <h4>Current limitations</h4>
+          <ul>
+            <li>The conveyor steps depend on one screen size and window layout.</li>
+            <li>The agent checks the material preset, not the power and speed values themselves.</li>
+            <li>A held task cannot resume, and there is no built-in way to clear an equipment hold.</li>
+            <li>One task takes several minutes, and most of that is not laser time.</li>
+          </ul>
+          <h4>Lessons learned</h4>
+          <ul>
+            <li>Wait for something to happen, not for a set amount of time.</li>
+            <li>A click that was sent is not proof that it worked. The agent has to look.</li>
+            <li>Every retry needs a limit and a person to hand over to.</li>
+          </ul>
+          <h4>Possible future improvements</h4>
+          <ul>
+            <li>Clamp or mount the SwitchBot on the HMI so nobody has to hold it. A person should still supervise.</li>
+            <li>Publish the capability profile to MIX and assign a machine ID.</li>
+            <li>Save engraving results and lessons back to MIX as knowledge objects.</li>
+            <li>Check the actual laser power and speed before starting.</li>
+            <li>Send a clear rejection for tasks the agent cannot do.</li>
+            <li>Run the remaining scenarios live and update the outdated offline tests.</li>
+          </ul>
         </div>
       </article>
 
