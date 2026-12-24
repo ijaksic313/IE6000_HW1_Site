@@ -34,6 +34,7 @@
         <li><a href="#xtool-f1-ultra">xTool F1 Ultra</a></li>
         <li><a href="#xtool-conveyor">xTool Conveyor</a></li>
         <li><a href="#s4-s5-sop">Operate</a></li>
+        <li><a href="#program">Program</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -1474,6 +1475,357 @@
         <img src="" alt="">
         <p class="s45-lightbox-cap"></p>
       </dialog>
+
+    </div>
+  </section>
+
+  <!-- Circuit Trace Divider -->
+  <div class="section-trace-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 24" preserveAspectRatio="none">
+      <path d="M 0 12 L 350 12 L 365 22 L 600 22 L 615 12 L 1200 12" />
+      <circle cx="350" cy="12" r="3" />
+      <circle cx="615" cy="12" r="3" />
+    </svg>
+  </div>
+
+  <!-- PROGRAM: BATCH ENGRAVING JOB -->
+  <section id="program" class="section">
+    <div class="grid-backdrop" aria-hidden="true"></div>
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="eyebrow-line">
+          <span class="eyebrow-tick" aria-hidden="true"></span>
+          <span>IntelliMake Cell &middot; Stations S4 &amp; S5</span>
+        </div>
+        <h2>Program</h2>
+        <p class="section-sub">A batch job that engraves one design on many business cards from a single setup. The camera finds the cards, the laser engraves them, and the conveyor brings the next ones. Click any screenshot to enlarge it.</p>
+      </div>
+
+      <dl class="s45-meta">
+        <div class="spec-block"><dt class="spec-label">Program</dt><dd class="spec-val">Same design &ndash; batch processing</dd></div>
+        <div class="spec-block"><dt class="spec-label">Software</dt><dd class="spec-val">xTool Studio</dd></div>
+        <div class="spec-block"><dt class="spec-label">Author</dt><dd class="spec-val">Ilija Jaksic</dd></div>
+        <div class="spec-block"><dt class="spec-label">Approved and supervised by</dt><dd class="spec-val">Arun Thangapalam</dd></div>
+      </dl>
+
+      <nav class="s45-phases" aria-label="Program parts">
+        <a href="#pgm-task"><span class="s45-phase-num">01</span><span class="s45-phase-name">Manufacturing Task</span></a>
+        <a href="#pgm-logic"><span class="s45-phase-num">02</span><span class="s45-phase-name">Program Logic</span></a>
+        <a href="#pgm-program"><span class="s45-phase-num">03</span><span class="s45-phase-name">The Program</span></a>
+        <a href="#pgm-testing"><span class="s45-phase-num">04</span><span class="s45-phase-name">Testing &amp; Debugging</span></a>
+        <a href="#pgm-performance"><span class="s45-phase-num">05</span><span class="s45-phase-name">Performance</span></a>
+        <a href="#pgm-interface"><span class="s45-phase-num">06</span><span class="s45-phase-name">Agent Interface</span></a>
+      </nav>
+
+      <article id="pgm-task" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 01</span>
+          <h3>Manufacturing Task</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <h4>Objective</h4>
+          <p>Engrave the same design on a batch of aluminum business cards from one setup and one start, so the operator does not have to click through the confirmations for every card.</p>
+          <p>The F1 Ultra has a closed SDK, so I could not write code that controls it directly. Instead I built the program in xTool Studio, using its &ldquo;Same design &ndash; batch processing&rdquo; mode. I set the design, laser parameters, and sample card, and the mode runs the engraver, camera, and conveyor as one repeating sequence.</p>
+          <h4>Inputs and output</h4>
+          <ul>
+            <li><strong class="s45-lead">Materials:</strong> 0.2 mm aluminum business cards with a colored finish.</li>
+            <li><strong class="s45-lead">Program inputs:</strong> artwork file, laser parameters, and one sample card framed in the camera view.</li>
+            <li><strong class="s45-lead">Expected output:</strong> every card engraved with the same design in the same place, carried out by the conveyor.</li>
+          </ul>
+          <h4>Initial machine state</h4>
+          <p>The <a class="pgm-link" href="#s45-pre">pre-operation checklist</a> is complete, xTool Studio shows &ldquo;Ready&rdquo;, and the sample card has been framed. The job can then start in either of two ways:</p>
+          <ul>
+            <li>With one or more cards already under the camera.</li>
+            <li>With no card under the camera and the cards waiting on the infeed part of the conveyor. If the first snapshot is empty, the machine moves the conveyor and checks again.</li>
+          </ul>
+          <h4>Sequence and completion</h4>
+          <p>The machine takes a picture, engraves every card it finds, moves the conveyor, and takes another picture. It can engrave more than one card per snapshot before the belt moves. The job is complete when 5 snapshots in a row have no card to engrave.</p>
+          <h4>Safety conditions and constraints</h4>
+          <ul>
+            <li>After the first HMI confirmation, the laser fires on later cards without asking again. The operator must stay with the machine, within reach of the emergency stop, for the whole batch.</li>
+            <li>Keep the protective shield no more than 5 mm above the material, and the exhaust running.</li>
+            <li>Load cards only on the right-hand infeed section. Cards must not touch or overlap.</li>
+            <li>Run only with authorized lab personnel present. Arun Thangapalam approved this task and supervised the runs.</li>
+          </ul>
+          <h4>Likely errors</h4>
+          <ul>
+            <li>A card is only partly inside the camera view and gets skipped.</li>
+            <li>The artwork is flipped or placed wrong on a card.</li>
+            <li>The engraving is faint or unclear.</li>
+            <li>The connection to xTool Studio is lost. See <a class="pgm-link" href="#s45-abnormal">Abnormal Conditions</a> for safe responses.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="pgm-logic" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 02</span>
+          <h3>Program Logic</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <p>The operator handles the setup and the first confirmation, outlined in blue. After that, the machine repeats the loop on its own until the belt is empty.</p>
+          <div class="pgm-flow" tabindex="0" role="group" aria-label="Program flowchart, scrollable on small screens">
+            <svg viewBox="0 0 880 640" role="img" aria-labelledby="pgmFlowTitle">
+              <title id="pgmFlowTitle">Flowchart: after setup and operator confirmation, the program engraves every card in the snapshot, moves the conveyor, and takes a new picture. It repeats until five snapshots in a row have no card, then stops.</title>
+              <defs><marker id="pgmArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+              <rect class="pgm-box pgm-op" x="20" y="20" width="220" height="70" rx="4"/><text x="130.0" y="42" class="pgm-strong">Setup</text><text x="130.0" y="60">mode, artwork, settings,</text><text x="130.0" y="78">sample card framed</text>
+              <rect class="pgm-box " x="300" y="20" width="220" height="70" rx="4"/><text x="410.0" y="42" class="pgm-strong">First snapshot</text><text x="410.0" y="60">convey, take picture,</text><text x="410.0" y="78">recognize cards</text>
+              <rect class="pgm-box pgm-op" x="580" y="20" width="220" height="70" rx="4"/><text x="690.0" y="42" class="pgm-strong">Operator confirms</text><text x="690.0" y="60">check preview, Start,</text><text x="690.0" y="78">press HMI button</text>
+              <path class="pgm-arrow" d="M240 55 H298" marker-end="url(#pgmArrow)"/>
+              <path class="pgm-arrow" d="M520 55 H578" marker-end="url(#pgmArrow)"/>
+              <path class="pgm-arrow" d="M690 90 V143" marker-end="url(#pgmArrow)"/>
+              <path class="pgm-box pgm-dec" d="M690 145 L810 205 L690 265 L570 205 Z"/><text class="pgm-strong" x="690" y="201">Any card in</text><text class="pgm-strong" x="690" y="219">the snapshot?</text>
+              <rect class="pgm-box " x="580" y="335" width="220" height="70" rx="4"/><text x="690.0" y="357" class="pgm-strong">Engrave</text><text x="690.0" y="375">every card in the snapshot,</text><text x="690.0" y="393">reset empty count to 0</text>
+              <path class="pgm-arrow" d="M690 265 V333" marker-end="url(#pgmArrow)"/>
+              <text class="pgm-label" x="712" y="304">Yes</text>
+              <rect class="pgm-box " x="300" y="170" width="220" height="70" rx="4"/><text x="410.0" y="201" class="pgm-strong">No card found</text><text x="410.0" y="219">add 1 to empty count</text>
+              <path class="pgm-arrow" d="M570 205 H522" marker-end="url(#pgmArrow)"/>
+              <text class="pgm-label" x="546" y="195">No</text>
+              <path class="pgm-arrow" d="M410 240 V308" marker-end="url(#pgmArrow)"/>
+              <path class="pgm-box pgm-dec" d="M410 310 L520 370 L410 430 L300 370 Z"/><text class="pgm-strong" x="410" y="366">5 empty</text><text class="pgm-strong" x="410" y="384">in a row?</text>
+              <rect class="pgm-box pgm-end" x="20" y="335" width="220" height="70" rx="4"/><text x="130.0" y="366" class="pgm-strong">Job complete</text><text x="130.0" y="384">machine stops</text>
+              <path class="pgm-arrow" d="M300 370 H242" marker-end="url(#pgmArrow)"/>
+              <text class="pgm-label" x="271" y="360">Yes</text>
+              <rect class="pgm-box " x="300" y="470" width="220" height="55" rx="4"/><text x="410.0" y="493.5" class="pgm-strong">Conveyor moves</text><text x="410.0" y="511.5">belt advances</text>
+              <path class="pgm-arrow" d="M410 430 V468" marker-end="url(#pgmArrow)"/>
+              <text class="pgm-label" x="430" y="454">No</text>
+              <path class="pgm-arrow" d="M690 405 V497 H522" marker-end="url(#pgmArrow)"/>
+              <rect class="pgm-box " x="300" y="565" width="220" height="55" rx="4"/><text x="410.0" y="588.5" class="pgm-strong">Take picture</text><text x="410.0" y="606.5">recognize cards</text>
+              <path class="pgm-arrow" d="M410 525 V563" marker-end="url(#pgmArrow)"/>
+              <path class="pgm-arrow" d="M520 592 H845 V205 H812" marker-end="url(#pgmArrow)"/>
+              <text class="pgm-label" x="690" y="583">Repeat</text>
+              <rect class="pgm-box pgm-stop" x="20" y="470" width="220" height="150" rx="4"/><text x="130.0" y="505" class="pgm-strong">Any time</text><text x="130.0" y="523">Pause: job holds,</text><text x="130.0" y="541">then Continue</text><text x="130.0" y="559">Cancel or E-stop: job ends,</text><text x="130.0" y="577">make safe, repeat checks,</text><text x="130.0" y="595">return to setup</text>
+            </svg>
+          </div>
+          <h4>State table</h4>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">State</th><th scope="col">Input or signal</th><th scope="col">Machine action</th><th scope="col">Next state</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Setup</th><td data-label="Input or signal">Operator settings and framed sample card</td><td data-label="Machine action">None. The laser is off.</td><td data-label="Next state">First snapshot, after Process is clicked</td></tr>
+              <tr><th scope="row">Ready</th><td data-label="Input or signal">Start in xTool Studio, then the green xTool button on the HMI</td><td data-label="Machine action">Waits for the operator</td><td data-label="Next state">Engrave, or Convey if the snapshot is empty</td></tr>
+              <tr><th scope="row">Engrave</th><td data-label="Input or signal">Card positions from the snapshot</td><td data-label="Machine action">Engraves every card found and resets the empty count to 0</td><td data-label="Next state">Convey</td></tr>
+              <tr><th scope="row">Convey</th><td data-label="Input or signal">Engraving finished, or no card found</td><td data-label="Machine action">Moves the belt forward</td><td data-label="Next state">Snapshot</td></tr>
+              <tr><th scope="row">Snapshot</th><td data-label="Input or signal">Camera image</td><td data-label="Machine action">Takes a picture and looks for cards that match the sample</td><td data-label="Next state">Engrave if a card is found. If not, Convey, or Complete at 5 empty in a row</td></tr>
+              <tr><th scope="row">Paused</th><td data-label="Input or signal">Pause button</td><td data-label="Machine action">Holds the job</td><td data-label="Next state">Resumes with Continue, or ends with Cancel</td></tr>
+              <tr><th scope="row">Complete</th><td data-label="Input or signal">5 empty snapshots in a row</td><td data-label="Machine action">Stops the job</td><td data-label="Next state">Setup, for the next batch</td></tr>
+              <tr><th scope="row">Fault</th><td data-label="Input or signal">Emergency stop, lost connection, or unsafe condition</td><td data-label="Machine action">Operator stops the machine</td><td data-label="Next state">Fix the cause, repeat the pre-operation checklist, then Setup</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article id="pgm-program" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 03</span>
+          <h3>The Program</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <h4>Building the program in xTool Studio</h4>
+          <ol class="s45-steps">
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">1</span><p class="s45-text">Complete the pre-operation checklist and connect to the laser engraver. Place one sample card in the laser engraving area and lower the shield.</p></div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">2</span><p class="s45-text">Set the processing mode to &ldquo;Same design &ndash; batch processing&rdquo;.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-01.jpg" width="1400" height="744" loading="lazy" alt="Select processing mode dialog with Same design, batch processing highlighted"></button><figcaption>2a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">3</span><p class="s45-text">Set the material to 1/64&Prime; (0.2 mm) Black Metal Business Card. Click &ldquo;Refresh background&rdquo; so the sample card shows in the camera view.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-02.jpg" width="1400" height="744" loading="lazy" alt="Camera view showing the sample card on the belt, with the refresh background button highlighted"></button><figcaption>3a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">4</span><p class="s45-text">Import the artwork using the left toolbar. It comes in at the full size of the work area.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-03.jpg" width="1400" height="744" loading="lazy" alt="Pirate ship artwork imported at 220 by 220 mm, covering the work area"></button><figcaption>4a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">5</span><p class="s45-text">Resize the artwork, place it on the sample card, and set the laser parameters listed below.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-04.jpg" width="1400" height="744" loading="lazy" alt="Artwork resized to 34.89 mm on the sample card, with the size and laser parameters highlighted"></button><figcaption>5a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">6</span><p class="s45-text">Click &ldquo;Next&rdquo; and wait for xTool Studio to find the card.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-05.jpg" width="1400" height="744" loading="lazy" alt="Design a processing object panel showing a queue with an estimated wait of 30 seconds"></button><figcaption>6a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">7</span><p class="s45-text">Adjust the box so it surrounds the whole sample card. Turn on &ldquo;Same-direction Processing&rdquo; if every card must face the same way.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-06.jpg" width="1400" height="744" loading="lazy" alt="Frame out material dialog with the box around the sample card and the Same-direction Processing switch highlighted"></button><figcaption>7a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">8</span><p class="s45-text">Load the rest of the cards on the infeed part of the conveyor without letting them touch, then click &ldquo;Process&rdquo;. The machine moves the belt, takes a picture, and recognizes the cards.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-07.jpg" width="1400" height="744" loading="lazy" alt="Preparing for processing dialog with the convey, shoot, and recognize material steps"></button><figcaption>8a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">9</span><p class="s45-text">Check the artwork on each card in the preview, then click &ldquo;Start&rdquo;.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-08.jpg" width="1400" height="744" loading="lazy" alt="Check before processing screen with the artwork previewed on the card and the Start button highlighted"></button><figcaption>9a</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">10</span><p class="s45-text">Press the green xTool button on the HMI. This is the only HMI confirmation for the batch.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-09.jpg" width="1400" height="744" loading="lazy" alt="Processing screen telling the operator to press the xTool button on the touchscreen controller"></button><figcaption>10a</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-10.jpg" width="1400" height="744" loading="lazy" alt="First card being engraved"></button><figcaption>10b</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">11</span><p class="s45-text">The program now repeats on its own. It moves the belt, takes a new picture, and engraves every card it finds. In 11b it found two cards in one snapshot.</p></div>
+              <div class="s45-figs">
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-11.jpg" width="1400" height="744" loading="lazy" alt="Second cycle: the belt has moved and the machine is taking a new picture"></button><figcaption>11a</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-12.jpg" width="1400" height="744" loading="lazy" alt="Two cards recognized and engraved in one snapshot"></button><figcaption>11b</figcaption></figure>
+                <figure><button type="button" class="s45-zoom"><img src="images/program/prog-13.jpg" width="1400" height="744" loading="lazy" alt="Third cycle: recognizing cards in the next picture"></button><figcaption>11c</figcaption></figure>
+              </div>
+            </li>
+            <li class="s45-step">
+              <div class="s45-row"><span class="s45-num">12</span><p class="s45-text">Let the job stop by itself after 5 empty snapshots, or pause and end it once the last card is done. Then complete the <a class="pgm-link" href="#s45-post">post-operation checklist</a>.</p></div>
+            </li>
+          </ol>
+          <h4 class="pgm-gap">Parameters</h4>
+          <dl class="s45-params">
+            <div><dt>Laser type</dt><dd>Fiber IR</dd></div>
+            <div><dt>Dot Duration (&micro;s)</dt><dd>150</dd></div>
+            <div><dt>Power (%)</dt><dd>80</dd></div>
+            <div><dt>DPI</dt><dd>400</dd></div>
+            <div><dt>Pass</dt><dd>1</dd></div>
+            <div><dt>Bitmap Mode</dt><dd>Jarvis</dd></div>
+            <div><dt>Engraving Mode</dt><dd>Bi-directional</dd></div>
+            <div><dt>Frequency (kHz)</dt><dd>30</dd></div>
+            <div><dt>Material profile</dt><dd>0.2 mm</dd></div>
+            <div><dt>Artwork size</dt><dd>34.89 &times; 34.89 mm</dd></div>
+            <div><dt>Artwork position</dt><dd>X 86.93, Y 89.21</dd></div>
+          </dl>
+          <h4>Inputs, outputs, and variables</h4>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Artwork</th><td data-label="Type">Input</td><td data-label="Description">Image engraved on every card</td></tr>
+              <tr><th scope="row">Laser parameters</th><td data-label="Type">Input</td><td data-label="Description">The settings listed above, used for the whole batch</td></tr>
+              <tr><th scope="row">Sample frame</th><td data-label="Type">Input</td><td data-label="Description">Box around the sample card, used to recognize matching cards</td></tr>
+              <tr><th scope="row">Camera snapshot</th><td data-label="Type">Sensor input</td><td data-label="Description">Picture taken after each conveyor move</td></tr>
+              <tr><th scope="row">Card positions</th><td data-label="Type">Variable</td><td data-label="Description">Location and direction of each card found in the snapshot</td></tr>
+              <tr><th scope="row">Empty count</th><td data-label="Type">Variable</td><td data-label="Description">Snapshots in a row with no card. The job stops at 5.</td></tr>
+              <tr><th scope="row">Laser and conveyor</th><td data-label="Type">Output</td><td data-label="Description">Engraves each card found, then moves the belt</td></tr>
+              <tr><th scope="row">Status and time used</th><td data-label="Type">Output</td><td data-label="Description">Shown in xTool Studio while the job runs</td></tr>
+            </tbody>
+          </table>
+          <h4>Source files and run instructions</h4>
+          <ul>
+            <li><a class="pgm-link" href="https://github.com/ijaksic313/IE6000_HW1_Site/tree/main/program">Program folder on GitHub</a>, with the artwork and a README that lists every setting and step needed to rebuild and run the job.</li>
+            <li><a class="pgm-link" href="program/ahoy-matey.png" download>Download the artwork</a> (PNG).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="pgm-testing" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 04</span>
+          <h3>Testing &amp; Debugging</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <h4>Test plan and results</h4>
+          <p>I checked the program on screen first, using the framing box and the artwork preview, before letting the laser run.</p>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Test</th><th scope="col">What I checked</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Framing</th><td data-label="What I checked">The box surrounds the whole sample card</td><td data-label="Result">Passed</td></tr>
+              <tr><th scope="row">Preview</th><td data-label="What I checked">The artwork lands on each card before starting</td><td data-label="Result">Passed for position. The artwork was flipped on some cards.</td></tr>
+              <tr><th scope="row">Engraving quality</th><td data-label="What I checked">The image is clear on the card</td><td data-label="Result">Failed at first, then passed after calibration</td></tr>
+              <tr><th scope="row">Several cards in one snapshot</th><td data-label="What I checked">Every card is engraved before the belt moves</td><td data-label="Result">Passed with two cards</td></tr>
+              <tr><th scope="row">Repeated runs</th><td data-label="What I checked">3 runs of about 5 cards each</td><td data-label="Result">Passed, except for cards partly outside the camera view</td></tr>
+              <tr><th scope="row">Automatic stop</th><td data-label="What I checked">The job ends after 5 empty snapshots</td><td data-label="Result">Passed. I let one run stop by itself.</td></tr>
+              <tr><th scope="row">Pause</th><td data-label="What I checked">The job holds when paused</td><td data-label="Result">Passed. I paused the other two runs.</td></tr>
+              <tr><th scope="row">Emergency stop</th><td data-label="What I checked">The machine stops during a batch</td><td data-label="Result">Not tested. It was never needed during these runs.</td></tr>
+            </tbody>
+          </table>
+          <h4>Debugging and revision log</h4>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Problem</th><th scope="col">Cause</th><th scope="col">Response</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Engraving was faint and hard to see</th><td data-label="Cause">The two lasers were out of alignment by quite a bit. I ruled out the parameters because they had not changed since earlier successful engraves.</td><td data-label="Response">Calibrated the laser engraver with Arun. The engraving was clear afterward.</td></tr>
+              <tr><th scope="row">Some cards were never engraved</th><td data-label="Cause">The card was half inside the camera view. The machine correctly did not engrave it, but the next conveyor move carried it out of view.</td><td data-label="Response">Still open. See the improvements in Part 05.</td></tr>
+              <tr><th scope="row">Artwork was flipped on some cards</th><td data-label="Cause">&ldquo;Same-direction Processing&rdquo; was off.</td><td data-label="Response">Left as is, because the cards are blank and look the same either way up. Turn it on for cards that already have printing.</td></tr>
+              <tr><th scope="row">&ldquo;Invert Color Recommended&rdquo; warning</th><td data-label="Cause">xTool Studio treats the card as a dark material.</td><td data-label="Response">Ignored on purpose. The engraving always comes out silver, because that is the color of the aluminum under the finish.</td></tr>
+              <tr><th scope="row">Long wait at the end of a run</th><td data-label="Cause">The machine moves the belt and takes a picture 5 times before it stops.</td><td data-label="Response">Paused two of the runs instead of waiting.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article id="pgm-performance" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 05</span>
+          <h3>Performance</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <dl class="s45-params">
+            <div><dt>Cards run</dt><dd>About 15</dd></div>
+            <div><dt>Runs</dt><dd>3 of about 5 cards</dd></div>
+            <div><dt>HMI confirmations</dt><dd>1 per batch</dd></div>
+            <div><dt>Emergency stops</dt><dd>0</dd></div>
+          </dl>
+          <h4>Repeatability and quality</h4>
+          <ul>
+            <li>The only failures were cards caught half inside the camera view. Every card fully in view was engraved.</li>
+            <li>After calibration, the engraving was clear with the same parameters I used before.</li>
+            <li>The machine placed the artwork from its own picture of each card, so cards did not need to be lined up by hand.</li>
+          </ul>
+          <h4>Operator intervention</h4>
+          <p>The manual job in the <a class="pgm-link" href="#s45-report">Operating Report</a> needed Process, Start, the HMI button, and Finished for every card. The batch program needs one setup and one HMI confirmation for the whole group. The operator still loads cards, watches the machine, and puts back any skipped cards.</p>
+          <h4>Readiness for the Phase 1 Factory</h4>
+          <p>The program is ready for supervised batches of one design. Before it can run as part of the full line, skipped cards need to be caught and the wait at the end needs to be shorter.</p>
+          <h4>Recommended improvements</h4>
+          <ul>
+            <li>Space the cards to match how far the belt moves, so each one stops fully inside the camera view.</li>
+            <li>Count the finished cards after each run and put any skipped cards back on the infeed.</li>
+            <li>Check the laser calibration before a batch, starting with one test card.</li>
+            <li>Turn on &ldquo;Same-direction Processing&rdquo; during setup.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="pgm-interface" class="sop-chapter s45-phase">
+        <header class="chapter-header">
+          <span class="chapter-badge">Part 06</span>
+          <h3>Agent Interface</h3>
+        </header>
+        <div class="chapter-content s45-report">
+          <p>In Step 4, a Machine Agent will need a way to start this program and know what it is doing. This table shows how each item works today and the message an agent could use. The messages are proposed and do not exist yet.</p>
+          <table class="s45-table pgm-table">
+            <thead><tr><th scope="col">Interface item</th><th scope="col">Type</th><th scope="col">How it works today</th><th scope="col">Proposed message</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Start task</th><td data-label="Type">Command</td><td data-label="How it works today">Start in xTool Studio, then the HMI button</td><td data-label="Proposed message"><code>START_JOB</code></td></tr>
+              <tr><th scope="row">Pause, resume, cancel</th><td data-label="Type">Command</td><td data-label="How it works today">Buttons in xTool Studio</td><td data-label="Proposed message"><code>PAUSE_JOB</code>, <code>RESUME_JOB</code>, <code>CANCEL_JOB</code></td></tr>
+              <tr><th scope="row">Job parameters</th><td data-label="Type">Input</td><td data-label="How it works today">Entered by hand in xTool Studio</td><td data-label="Proposed message">Artwork file, material, laser settings, card quantity</td></tr>
+              <tr><th scope="row">Machine state</th><td data-label="Type">Status</td><td data-label="How it works today">Shown on the xTool Studio screen</td><td data-label="Proposed message"><code>READY</code>, <code>PREPARING</code>, <code>RUNNING</code>, <code>PAUSED</code>, <code>FAULT</code></td></tr>
+              <tr><th scope="row">Task completion</th><td data-label="Type">Event</td><td data-label="How it works today">The job stops after 5 empty snapshots</td><td data-label="Proposed message"><code>JOB_COMPLETE</code> with the number of cards engraved</td></tr>
+              <tr><th scope="row">Fault message</th><td data-label="Type">Event</td><td data-label="How it works today">Seen on screen or by the operator</td><td data-label="Proposed message"><code>JOB_FAULT</code> with a reason, such as card skipped or connection lost</td></tr>
+            </tbody>
+          </table>
+          <h4>Available communication methods</h4>
+          <p>Today the program can only be reached through operator-interface actions in xTool Studio and on the HMI, plus the files loaded into the project. The computer connects to the engraver by USB or Wi-Fi.</p>
+          <h4>Limitations and gaps</h4>
+          <ul>
+            <li>The SDK is closed, so an agent has no direct way to send commands or read status.</li>
+            <li>Starting a job needs a person to press the HMI button. This is also a useful safety check and should stay.</li>
+            <li>There is no card quantity setting. The job ends only when the belt is empty.</li>
+            <li>The program does not report skipped cards.</li>
+          </ul>
+          <h4>Possible approach for Step 4</h4>
+          <p>An agent could operate xTool Studio through its screen, by clicking buttons and reading the status text, while a person loads the cards and confirms the start at the HMI.</p>
+        </div>
+      </article>
 
     </div>
   </section>
@@ -3966,7 +4318,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (box && typeof box.showModal === 'function') {
     const img = box.querySelector('img');
     const cap = box.querySelector('.s45-lightbox-cap');
-    document.querySelectorAll('#s4-s5-sop .s45-zoom').forEach(btn => {
+    document.querySelectorAll('.s45-zoom').forEach(btn => {
       btn.addEventListener('click', () => {
         const src = btn.querySelector('img');
         img.src = src.currentSrc || src.src;
