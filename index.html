@@ -2221,20 +2221,22 @@
           <h3>My Contributions</h3>
         </header>
         <div class="chapter-content s45-report">
-          <p>Arun built the agent. I ran it on the real machine, found where it got stuck, and worked on these fixes on December 14 and 15. The next five engraving tasks had all of them, and all five completed.</p>
+          <p>Arun built the agent. I ran it on the real machine, found where it got stuck, and worked on these fixes. All five engraving tasks run with every fix in place were completed.</p>
           <h4>1. Camera refresh and waiting</h4>
           <p><strong>Problem:</strong> The agent refreshed the camera over and over, even with the card in plain view. It read the loading ring as an error and clicked again, which restarted the ring.</p>
           <ul>
-            <li>It now clicks once and waits for the button to return to normal, instead of using a fixed delay.</li>
-            <li>It can confirm the picture from the &ldquo;Image capture succeeded&rdquo; message.</li>
-            <li>It types a file path only after the file window has opened.</li>
-            <li>It holds for a person after 3 failures of one action or 10 steps without progress. Before, it could retry forever.</li>
+            <li><strong>One click, then wait:</strong> The code remembers how the button looked before the click. It checks every second, for up to 15 seconds, until the button looks that way again.</li>
+            <li><strong>Shared wait functions:</strong> I replaced several fixed delays with functions that wait for a condition, such as a still screen (<code>wait_for_still_screen</code>). Pressing Stop ends any of these waits right away.</li>
+            <li><strong>Confirming from the screen:</strong> If the click result is unclear, the agent can use the &ldquo;Image capture succeeded&rdquo; message as proof instead of refreshing again.</li>
+            <li><strong>File windows:</strong> The agent checks that the file window is open and in front before it types a path. Before, the text could have gone to the canvas.</li>
+            <li><strong>Retry limits:</strong> It holds for a person after 3 failures of one action or 10 steps without progress. Before, it could retry forever.</li>
           </ul>
           <h4>2. Device settings buttons</h4>
           <p><strong>Problem:</strong> The conveyor route clicked &ldquo;Device settings&rdquo; instead of &ldquo;Parameter settings&rdquo;, one item too high, and stopped before moving the belt. The Windows taskbar shifted every click up by 30 pixels, and the window was still loading.</p>
           <ul>
-            <li>I measured the button positions with the agent&rsquo;s own vision tool and saved them by name.</li>
-            <li>The agent waits for the window to settle, then clicks the button twice to be sure.</li>
+            <li><strong>Named positions:</strong> I measured the buttons with the agent&rsquo;s own vision tool and saved them in one list (<code>DEVICE_SETTINGS_NAV</code>). The saved values include the 30 pixel shift, so the clicks land in the right place.</li>
+            <li><strong>Wait, then click twice:</strong> The code waits for the window to stop changing before it clicks &ldquo;Parameter settings&rdquo;. It clicks a second time in case the window reset the selection while loading.</li>
+            <li><strong>Check before moving:</strong> The route still checks that the page changed after the clicks. If it did not, it stops before the belt can move.</li>
           </ul>
           <div class="s45-figs">
             <figure><button type="button" class="s45-zoom"><img src="images/agentify/fix-device-settings.jpg" width="940" height="640" loading="lazy" alt="Device settings window with Parameter settings correctly selected. The device name is covered."></button><figcaption>Fix 2</figcaption></figure>
@@ -2242,8 +2244,9 @@
           <h4>3. Image centering and angle</h4>
           <p><strong>Problem:</strong> When a card sat at an angle, the agent rotated the artwork to match but then could not find it on the screen. One run got stuck. Another set the angle back to 0&deg; and engraved a card slightly crooked.</p>
           <ul>
-            <li>The agent can now find the artwork&rsquo;s outline at any angle.</li>
-            <li>It compares the artwork and card angles, and will not continue if they differ by more than 1&deg;.</li>
+            <li><strong>Finding a tilted outline:</strong> The old code only recognized the sharp blue border of straight artwork. The new code accepts the softer, broken lines of a tilted border, fits a straight line to each side, and uses where they cross as the corners.</li>
+            <li><strong>Ignoring the wrong shape:</strong> The old code could mistake the small rotate button for the artwork. The new code picks the larger outline and checks that it is a rectangle.</li>
+            <li><strong>Checking the angle:</strong> The agent compares the artwork and card angles, and will not continue if they differ by more than 1&deg; (<code>ANGLE_TOLERANCE_DEG</code>). The error message gives the tilt and tells the model to align the artwork again.</li>
           </ul>
           <div class="s45-figs">
             <figure><button type="button" class="s45-zoom"><img src="images/agentify/fix-angle.jpg" width="880" height="580" loading="lazy" alt="Rotated artwork on a tilted card, used as a test image for the angle fix. The white lines are where the agent&rsquo;s own boxes were removed."></button><figcaption>Fix 3</figcaption></figure>
@@ -2347,9 +2350,9 @@
           </ul>
           <h4>Lessons learned</h4>
           <ul>
-            <li>Wait for something to happen, not for a set amount of time.</li>
-            <li>A click that was sent is not proof that it worked. The agent has to look.</li>
-            <li>Every retry needs a limit and a person to hand over to.</li>
+            <li>Wait for something to happen, not for a set amount of time. xTool Studio does not always load at the same speed, so a fixed delay can be too short one time and too long the next.</li>
+            <li>A click that was sent is not proof that it worked. The agent has to look. In one run the artwork was centered but at the wrong angle, and the card came out crooked because nothing checked the angle.</li>
+            <li>Every retry needs a limit and a person to hand over to. Without one, the agent kept refreshing the camera until the task was stopped by hand.</li>
           </ul>
           <h4>Possible future improvements</h4>
           <ul>
