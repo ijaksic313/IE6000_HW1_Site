@@ -1,0 +1,36 @@
+{
+  "_note": "Documentation written for the course. The agent does not load or publish this file.",
+  "identity": {
+    "agent_id": "laser-engraver-agent",
+    "machine_id": null,
+    "machine_id_note": "Not assigned yet, so the agent reports null.",
+    "stations": ["S4", "S5"],
+    "machines": [
+      {"station": "S4", "name": "xTool F1 Ultra 20W Fiber & Diode Dual Laser Engraver", "type": "Laser engraver", "manufacturer": "xTool", "model": "F1 Ultra"},
+      {"station": "S5", "name": "xTool Auto Streamline Conveyor", "type": "Flat-belt micro-conveyor", "manufacturer": "xTool", "model": "Auto Streamline"}
+    ],
+    "location": "IntelliMake cell",
+    "role": "Engrave approved designs on business cards and deliver them on the conveyor",
+    "agent_owner": "Arun Thangapalam",
+    "interfaces": {
+      "tasks_and_status": "MQTT over TLS",
+      "designs": "MIX knowledge objects",
+      "machine_control": "xTool Studio screen (mouse and keyboard)",
+      "physical_start": "SwitchBot on the HMI button, or a person"
+    },
+    "task_senders_seen": ["business-card-agent", "laser-design-agent", "infoboard"]
+  },
+  "capability": {
+    "tasks": ["Engrave a design from MIX on a metal business card", "Download or read a MIX knowledge object"],
+    "required_inputs": ["Unique task ID", "Instruction", "MIX knowledge object ID with an image attached"],
+    "approved_material": "0.2 mm aluminum business card",
+    "material_preset": "1/64\"(0.2mm) Black Metal Business Card",
+    "expected_output": "One engraved, centered card moved out of the engraving area",
+    "work_area_mm": [220, 220],
+    "artwork_limit": "Must fit inside the card with a 1 mm margin",
+    "conveyor_pulse_seconds": 2.7,
+    "observed_task_minutes": {"min": 5, "max": 9, "basis": "7 completed engraving tasks, December 15 and 22, 2026"},
+    "requires": ["xTool Studio maximized on a 1920 x 1080 screen", "Pre-operation checklist complete", "Cards on the infeed", "SwitchBot held or secured on the HMI, if used", "Authorized person supervising"],
+    "unavailable_when": ["Another task is running", "The equipment state is unconfirmed", "The agent is offline"]
+  }
+}

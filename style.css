@@ -1415,9 +1415,36 @@ img { max-width: 100%; display: block; }
 }
 
 @media (max-width: 960px) {
-  .sop-interactive-layout { grid-template-columns: 1fr; }
+  .sop-interactive-layout { grid-template-columns: minmax(0, 1fr); }
   .sop-stage-col { position: static; order: -1; margin-bottom: 1.5rem; }
   .stage-canvas-area { height: 260px; }
+}
+
+/* Phones: stack the small grids */
+@media (max-width: 720px) {
+  .calc-grid,
+  .sop-steps-grid { grid-template-columns: minmax(0, 1fr); }
+  .calc-input-group input { width: 100%; min-width: 0; }
+}
+
+/* Phones and tablets: keep citation popups inside their card */
+@media (max-width: 960px) {
+  .stage-top-bar { flex-wrap: wrap; gap: 0.35rem 0.75rem; }
+  .cite-tag { position: static; }
+  .primer-interactive-item,
+  .chapter-content > p { position: relative; }
+  .chapter-content > p:focus-within,
+  .chapter-content > p:hover { z-index: 30; }
+  .cite-card {
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 6px);
+    width: auto;
+    transform: translateY(4px);
+  }
+  .cite-card::after { display: none; }
+  .cite-tag:hover .cite-card,
+  .cite-tag:focus-within .cite-card { transform: translateY(0); }
 }
 
 /* ===========================================================
@@ -1468,7 +1495,7 @@ img { max-width: 100%; display: block; }
 
 .s45-safety-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 0.85rem;
 }
 .s45-safety {
@@ -1705,6 +1732,26 @@ img { max-width: 100%; display: block; }
 .pgm-stop { stroke: var(--color-muted); stroke-dasharray: 5 4; }
 .pgm-arrow { fill: none; stroke: var(--color-muted); stroke-width: 1.5; }
 .pgm-flow marker path { fill: var(--color-muted); }
+
+/* ===========================================================
+   Agentify section
+   =========================================================== */
+.agt-credit { margin-bottom: 1.5rem; }
+.agt-credit p { color: var(--color-text); font-size: 0.94rem; line-height: 1.6; margin: 0; }
+.agt-code {
+  overflow-x: auto;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+.agt-code code { font-family: inherit; }
+.s45-report li code, .s45-report p code { font-family: var(--font-mono); font-size: 0.85em; color: var(--color-blue); overflow-wrap: anywhere; }
 
 /* ===========================================================
    Contact & Footer
